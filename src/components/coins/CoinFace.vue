@@ -1,16 +1,19 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { COIN_BY_ID } from '@/data/coins'
 import { asset, useText } from '@/composables/useText'
-const props = defineProps({ id: { type: String, required: true }, side: { type: String, default: 'obv' }, locked: Boolean, alt: { type: String, default: '' } })
+const props = defineProps({ id: { type: String, required: true }, side: { type: String, default: 'obv' }, locked: Boolean, alt: { type: String, default: '' }, sizes: { type: String, default: '(max-width: 760px) 40vw, 180px' }, eager: Boolean })
 const { coin, t } = useText()
-const loaded = ref(false)
+const loaded = ref(false); const img = ref(null)
+onMounted(() => { if (img.value?.complete && img.value.naturalWidth) loaded.value = true }) // already in cache
 const src = computed(() => asset(`coins/${props.id}-${props.side}.webp`))
-const label = computed(() => (props.locked ? t('coin.locked') : props.alt || `${coin(props.id).name}, ${t(`coin.${props.side}`)}`))
+const small = computed(() => asset(`coins/${props.id}-${props.side}-s.webp`))
+// alt=" " marks a decorative image whose name stands right beside it
+const label = computed(() => (props.locked ? t('coin.locked') : props.alt === ' ' ? '' : props.alt || `${coin(props.id).name}, ${t(`coin.${props.side}`)}`))
 const shape = computed(() => COIN_BY_ID[props.id]?.shape)
 </script>
 <template>
-  <span class="face" :class="[{ locked, loaded }, shape]"><span v-if="locked" class="void" role="img" :aria-label="label" /><img v-else :src="src" :alt="label" width="400" height="400" loading="lazy" decoding="async" @load="loaded = true"></span>
+  <span class="face" :class="[{ locked, loaded }, shape]"><span v-if="locked" class="void" role="img" :aria-label="label || t('coin.locked')" /><img v-else ref="img" :src="src" :srcset="`${small} 200w, ${src} 400w`" :sizes="sizes" :alt="label" width="400" height="400" :loading="eager ? 'eager' : 'lazy'" decoding="async" @load="loaded = true"></span>
 </template>
 <style scoped>
 .face { display: block; aspect-ratio: 1; width: 100%; position: relative; }

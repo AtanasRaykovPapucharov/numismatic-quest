@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { symOutlinedStar, symOutlinedBalance, symOutlinedAdd, symOutlinedEditNote } from '@quasar/extras/material-symbols-outlined'
@@ -17,10 +17,11 @@ import { ARTICLES } from '@/data/encyclopedia'
 import { useCoinsStore } from '@/stores/coins'
 import { useCollectionStore } from '@/stores/collection'
 import { useText } from '@/composables/useText'
-import en from '@/i18n/en/coins.js'
 const props = defineProps({ id: { type: String, required: true } })
 const store = useCoinsStore(); const col = useCollectionStore(); const router = useRouter(); const $q = useQuasar(); const { t, tx, coin, num, year, country } = useText()
-const c = computed(() => COIN_BY_ID[props.id]); const x = computed(() => coin(props.id)); const locked = computed(() => c.value && store.isLocked(props.id)); const fav = computed(() => store.favourites.includes(props.id)); const adding = ref(false); const draft = ref(null)
+const c = computed(() => COIN_BY_ID[props.id]); const x = computed(() => coin(props.id)); const locked = computed(() => c.value && store.isLocked(props.id)); const fav = computed(() => store.favourites.includes(props.id)); const adding = ref(false); const en = shallowRef(null); const english = computed(() => (en.value?.[props.id]?.name || props.id.replace(/-/g, ' ')).replace(/[“”]/g, ''))
+import('@/i18n/en/coins.js').then((m) => { en.value = m.default }).catch(() => {}) // Commons is searched in English
+const draft = ref(null)
 const order = COINS.map((k) => k.id); const near = computed(() => COINS.filter((k) => k.id !== props.id && k.civ === c.value.civ && !store.isLocked(k.id)).slice(0, 4)); const arts = computed(() => ARTICLES.filter((a) => a.coins.includes(props.id)))
 const step = (d) => { const i = order.indexOf(props.id); let j = i; do { j = (j + d + order.length) % order.length } while (store.isLocked(order[j])); return `/catalogue/${order[j]}` }
 const about = (v, u) => (v == null ? t('coin.unknown') : `${c.value.approx ? `${t('coin.about')} ` : ''}${t(u, { n: num(v) })}`)
@@ -40,7 +41,7 @@ function save (item) { const id = col.save(item); adding.value = false; $q.notif
       <div class="sides"><article><h3>{{ t('coin.obv') }}</h3><p class="read">{{ x.obv }}</p></article><article><h3>{{ t('coin.rev') }}</h3><p class="read">{{ x.rev }}</p></article></div>
       <article class="edge"><h3>{{ t('coin.edge') }}</h3><CoinEdge :id="id" /></article>
       <article v-if="x.note" class="nt"><EvidenceTag :kind="x.note.k" /><p class="read">{{ x.note.t }}</p></article>
-      <CommonsPhotos class="ph" :query="en[id].name.replace(/[“”]/g, '')" /></div>
+      <CommonsPhotos class="ph" :query="english" /></div>
       <aside><dl><div v-for="[k, v] in rows" :key="k"><dt>{{ t(`field.${k}`) }}</dt><dd>{{ v }}</dd></div></dl><p class="art">{{ t(c.art === 'scheme' ? 'art.scheme' : 'art.recon') }}</p><template v-if="arts.length"><h3>{{ t('coin.articles') }}</h3><ul class="ar"><li v-for="a in arts" :key="a.id"><router-link class="link" :to="`/encyclopedia/${a.id}`">{{ tx(`articles.${a.id}.title`) }}</router-link></li></ul></template><SourceList :refs="c.refs" /></aside></section>
     <section v-if="near.length" class="shell"><SectionHead :title="t('coin.near')" :to="{ path: '/catalogue', query: { civ: c.civ } }" :more="t('coin.allCiv')" /><div class="rec"><CoinPlateItem v-for="k in near" :id="k.id" :key="k.id" /></div></section>
     <nav class="shell pn"><router-link class="link" :to="step(-1)">{{ t('common.prev') }}</router-link><router-link class="link" :to="step(1)">{{ t('common.next') }}</router-link></nav>

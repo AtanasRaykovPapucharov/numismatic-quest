@@ -28,6 +28,8 @@ export const useCollectionStore = defineStore('collection', {
       if (i >= 0) { this.items.splice(i, 1, { ...item, sample: false }); return item.id }
       const id = uid(); this.items.push({ ...item, id, sample: false }); return id
     },
+    duplicate (id) { const i = this.byId(id); if (!i) return null; const n = uid(); this.items.push({ ...i, id: n, sample: false }); return n },
+    addMany (list) { for (const i of list) this.items.push({ ...i, id: uid(), sample: false }) },
     restore (item, index) { this.items.splice(index, 0, item) },
     remove (id) { const i = this.items.findIndex((x) => x.id === id); return i < 0 ? null : { item: this.items.splice(i, 1)[0], index: i } },
     clearSamples () { this.items = this.items.filter((i) => !i.sample) },

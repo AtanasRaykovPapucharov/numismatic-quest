@@ -11,9 +11,12 @@ npm install
 npm run dev            # разработка
 npm run build          # продукционна версия в dist/spa
 npm run test:content   # проверка на съдържанието: BG/EN, ключове, сцени, загадки, източници
+npm run test:math      # проверка на сметките в инструментите
 ```
 
-`SINGLE=1 npm run build` събира целия код в един скрипт, ако хостингът ограничава броя файлове. Приложението е изцяло статично и работи от всяка папка.
+**Офлайн версия:** `npm --prefix src-pwa install`, после `npm run build:pwa` (dist/pwa). Инсталира се като приложение и работи без мрежа; кодът и малките изображения се пазят веднага, големите — след първото отваряне. Нужен е https или localhost.
+
+`npm run build:single` събира целия код в един скрипт, ако хостингът ограничава броя файлове. Приложението е изцяло статично и работи от всяка папка.
 
 ## Структура
 
@@ -21,17 +24,18 @@ npm run test:content   # проверка на съдържанието: BG/EN, 
 | --- | --- |
 | `src/data/` | Неезикови данни: монети, граф на историята, викторини, ловове, източници, карта |
 | `src/i18n/bg`, `src/i18n/en` | Всички текстове. `index.js` събира `ui`, `coins`, `story`, `encyclopedia`, `quizzes`, `hunts`, `achievements`, `dictionary`, `explore` |
-| `src/stores/` | Pinia: `app`, `user`, `book`, `coins`, `collection`, `quiz`, `hunts`, `achievements`, `journal` и малкият плъгин `persist.js` |
-| `src/components/` | `common`, `coins`, `story`, `collection`, `quizzes`, `achievements` |
-| `src/pages/` | 22 страници |
+| `src/stores/` | Pinia: `app`, `user`, `book`, `coins`, `collection`, `quiz`, `hunts`, `achievements`, `journal`, `mint`, `trainer` и малкият плъгин `persist.js` |
+| `src/composables/` | Обща логика: релефен рендер (`useRelief`), сечене (`useStriker`), сметки (`useNumismath`), CSV, звук, четене на глас |
+| `src/components/` | `common`, `tools`, `coins`, `story`, `collection`, `quizzes`, `achievements` |
+| `src/pages/` | 26 страници |
 | `public/coins`, `public/plates` | Реконструкции и гравюри |
 | `tools/` | `check-content.mjs` и `coin-forge/` — генераторът на изображенията |
 
 ## Как се добавя…
 
-- **Монета:** ред в `src/data/coins/index.js`, текст в `i18n/*/coins.js`, четири файла в `public/coins` (`<id>-obv.webp`, `<id>-rev.webp`, `<id>-obv-n.jpg`, `<id>-rev-n.jpg`).
+- **Монета:** ред в `src/data/coins/index.js`, писмо в `src/data/scripts.js`, текст в `i18n/*/coins.js` и по три файла за страна в `public/coins`: `.webp` (400 px), `-s.webp` (200 px) и `-n.jpg` (карта на нормалите).
 - **Сцена:** възел в `src/data/chapters/index.js` и текст под същия ключ в `i18n/*/story.js`. Маркировка: `*курсив*`, `[[дума|термин]]`, `((текст|скрита бележка))`.
-- **Език:** нова папка в `src/i18n` със същите файлове. `npm run test:content` показва какво липсва.
+- **Език:** нова папка в `src/i18n` със същите файлове и ред в `src/i18n/index.js`. `npm run test:content` показва какво липсва.
 
 ## Решения, които си струва да знаеш
 
@@ -39,6 +43,10 @@ npm run test:content   # проверка на съдържанието: BG/EN, 
 - **Лампата** е малък WebGL шейдър върху карта на нормалите. Без WebGL се показва готовото изображение.
 - **Доказателственост:** всяко историческо твърдение в книгата носи знак за проверен факт, научно тълкуване, легенда или измислица.
 - **Запазване:** LocalStorage с префикс `nq:1:`. Снимките се смаляват до 640 px. Копие и възстановяване — в профила.
+
+- **Само активният език се изтегля.** Другият идва, когато бъде избран.
+- **Работилницата** изчислява релефа в браузъра: точна карта на разстоянията до контура, профил на печата, удар с отместване и сила. Ударените монети винаги са означени като измислица.
+- **Предизвикателството на деня** използва датата като начална стойност, затова въпросите са еднакви за всички без сървър.
 
 ## Права
 

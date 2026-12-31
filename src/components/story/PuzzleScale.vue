@@ -1,9 +1,13 @@
 <script setup>
 /** A working balance: the beam tilts with the difference between the specimen and the mint standard. */
 import { ref, computed } from 'vue'
+import { symOutlinedMusicNote } from '@quasar/extras/material-symbols-outlined'
+import { COIN_BY_ID } from '@/data/coins'
 import { asset, useText } from '@/composables/useText'
+import { useSound } from '@/composables/useSound'
 const props = defineProps({ puzzle: { type: Object, required: true }, done: Boolean })
-const emit = defineEmits(['ok', 'miss']); const { t, num } = useText()
+const emit = defineEmits(['ok', 'miss']); const { t, num } = useText(); const { ring } = useSound()
+const listen = () => { const c = COIN_BY_ID[props.puzzle.coin]; ring({ metal: c.metal, d: c.d, dull: on.value === props.puzzle.answer }) } // a plated copper core does not ring like silver
 const on = ref(null); const seen = ref([]); const out = ref([])
 const diff = computed(() => (on.value == null ? 0 : props.puzzle.weights[on.value] - props.puzzle.standard))
 const tilt = computed(() => (on.value == null ? 7 : Math.max(-12, Math.min(12, -diff.value * 16))))
@@ -20,9 +24,10 @@ function accuse () { if (on.value === props.puzzle.answer) emit('ok'); else { ou
   </svg>
   <div class="row"><button v-for="(w, i) in puzzle.weights" :key="i" type="button" :class="{ on: on === i, out: out.includes(i) }" :aria-label="t('puzzle.specimen', { n: i + 1 })" @click="weigh(i)"><img :src="src" alt=""><span>{{ seen.includes(i) ? t('unit.g', { n: g(w) }) : '?' }}</span></button></div>
   <p class="std">{{ t('puzzle.standard', { s: g(puzzle.standard) }) }}</p>
+  <button v-if="on != null" type="button" class="btn ghost ls" @click="listen"><q-icon :name="symOutlinedMusicNote" size="20px" />{{ t('snd.listen') }}</button>
   <button v-if="!done" type="button" class="btn" :disabled="on == null || out.includes(on)" @click="accuse">{{ t('puzzle.accuse') }}</button>
 </template>
 <style scoped>
 .bal { width: 100%; max-width: 420px; display: block; margin: 0 auto 6px; overflow: visible; } .beam { transform-origin: 210px 38px; transition: transform .9s cubic-bezier(.3, 1.7, .5, 1); } .pan { transition: transform .9s cubic-bezier(.3, 1.7, .5, 1); }
-.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .row button { background: none; border: 1px solid var(--paper-line, var(--line)); color: inherit; padding: 8px; font: 700 17px/1 var(--ui); cursor: pointer; display: grid; justify-items: center; gap: 7px; border-radius: 2px; } .row button.on { border-color: #b48a3c; background: rgba(180, 138, 60, .16); } .row .out { opacity: .5; } img { width: 58px; } .std { font-size: 16px; margin: 10px 0 14px; opacity: .85; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .row button { background: none; border: 1px solid var(--paper-line, var(--line)); color: inherit; padding: 8px; font: 700 17px/1 var(--ui); cursor: pointer; display: grid; justify-items: center; gap: 7px; border-radius: 2px; } .row button.on { border-color: #b48a3c; background: rgba(180, 138, 60, .16); } .row .out { opacity: .5; } img { width: 58px; } .ls { color: inherit; border-color: var(--paper-line, var(--line)); margin: 0 10px 10px 0; } .std { font-size: 16px; margin: 10px 0 14px; opacity: .85; }
 </style>

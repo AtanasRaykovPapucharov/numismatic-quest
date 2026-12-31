@@ -9,7 +9,7 @@ import SectionHead from '@/components/common/SectionHead.vue'
 import { CIVS } from '@/data/coins'
 import { useCoinsStore } from '@/stores/coins'
 import { useText } from '@/composables/useText'
-const store = useCoinsStore(); const { t, tx, coin, year } = useText(); const hall = ref('greece'); const i = ref(0); const room = ref(null)
+const store = useCoinsStore(); const { t, coin } = useText(); const hall = ref('greece'); const i = ref(0); const room = ref(null)
 const list = computed(() => store.visible.filter((c) => c.civ === hall.value)); const c = computed(() => list.value[Math.min(i.value, list.value.length - 1)])
 const enter = (h) => { hall.value = h; i.value = 0 }
 function go (d) { const n = i.value + d; if (n < 0 || n >= list.value.length) { const k = CIVS.indexOf(hall.value); hall.value = CIVS[(k + d + CIVS.length) % CIVS.length]; i.value = d > 0 ? 0 : list.value.length - 1 } else i.value = n }

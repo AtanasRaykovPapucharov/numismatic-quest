@@ -1,7 +1,7 @@
 import { defineConfig } from '#q-app'
 
 export default defineConfig(() => ({
-  boot: ['i18n', 'persistence', 'achievements'],
+  boot: ['i18n', 'persistence', 'achievements', 'errors'],
   css: ['fonts.css', 'app.scss'],
   extras: [], // icons are imported one by one as SVG, fonts come from @fontsource
   build: {
@@ -21,5 +21,16 @@ export default defineConfig(() => ({
     config: { notify: { position: 'bottom-left', timeout: 3600 } },
     plugins: ['Notify', 'Dialog', 'Dark', 'Meta']
   },
-  animations: []
+  animations: [],
+  /* npm run build:pwa → installable and usable offline: the code and small pictures at once, the large ones as they are seen */
+  pwa: {
+    workboxMode: 'GenerateSW',
+    injectPwaMetaTags: { statusBarStyle: 'black-translucent' },
+    extendPWAGenerateSWOptions (o) {
+      o.globPatterns = ['**/*.{js,css,html,woff2}', 'coins/*-s.webp', 'icons/icon-192x192.png']
+      o.skipWaiting = o.clientsClaim = true
+      o.cleanupOutdatedCaches = true
+      o.runtimeCaching = [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(coins|plates|icons)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'pictures', expiration: { maxEntries: 400 } } }]
+    }
+  }
 }))

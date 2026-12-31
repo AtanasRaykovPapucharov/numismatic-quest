@@ -17,6 +17,5 @@ const style = computed(() => { const u = `url("${asset(`plates/${props.name}${(p
 </template>
 <style scoped>
 .ink { background: currentColor; mask-size: cover; -webkit-mask-size: cover; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; width: 100%; }
-figcaption { font: 400 15px/1.4 var(--ui); opacity: .85; padding-top: 8px; }
-figcaption span { opacity: .75; }
+figcaption { font: 400 15px/1.4 var(--ui); color: var(--plate-cap, var(--dim)); padding-top: 8px; }
 </style>

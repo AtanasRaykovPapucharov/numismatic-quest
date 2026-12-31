@@ -77,6 +77,8 @@ export const useBookStore = defineStore('book', {
       useAchievementStore().award(`chapter:${id}`, 100)
       if (sc.ending && !this.endings.includes(sc.ending)) { this.endings.push(sc.ending); useAchievementStore().award(`ending:${sc.ending}`, 120) }
     },
+    /** Go back to a scene already walked in the current run: everything chosen after it is undone. */
+    rewind (id, scene) { const p = this.progress[id]; const i = p?.log.findIndex((e) => e.s === scene) ?? -1; if (i < 0) return; p.log.splice(i); p.scene = scene; this.last = id },
     restart (id) { const p = this.progress[id]; if (p) { p.scene = CHAPTER_BY_ID[id].start; p.log = [] } },
     note (key) { if (this.notes.includes(key)) return false; this.notes.push(key); useAchievementStore().award(`note:${key}`, 15); return true }
   },

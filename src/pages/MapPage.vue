@@ -1,17 +1,15 @@
 <script setup>
 import { ref, computed } from 'vue'
-import CoinFace from '@/components/coins/CoinFace.vue'
 import CoinPlateItem from '@/components/coins/CoinPlateItem.vue'
 import { WORLD, MED, MINTS } from '@/data/geo'
 import { COINS } from '@/data/coins'
-import { useCoinsStore } from '@/stores/coins'
 import { useText } from '@/composables/useText'
-const store = useCoinsStore(); const { t, year } = useText(); const view = ref('med'); const until = ref(2026); const sel = ref('apollonia')
+const { t, year } = useText(); const view = ref('med'); const until = ref(2026); const sel = ref('apollonia')
 const spots = computed(() => { const m = {}; for (const c of COINS) if (c.y <= until.value) (m[c.mint] ||= []).push(c); return Object.entries(m).map(([k, coins]) => ({ k, coins, p: MINTS[k][view.value] })).filter((s) => s.p) })
 const cur = computed(() => COINS.filter((c) => c.mint === sel.value && c.y <= until.value)); const off = computed(() => new Set(COINS.filter((c) => c.y <= until.value && !MINTS[c.mint].med).map((c) => c.mint)).size)
 /** Hand-placed labels [dx, dy, anchor] for the crowded Aegean and Thracian mints. */
 const E = 'end'; const M = 'middle'
-const PLACE = { amphipolis: [-4, 27, M], thessalonica: [-11, 13, E], pangaion: [-9, -6, E], philippi: [10, -7], corinth: [-11, -2, E], aegina: [-8, 16, E], athens: [11, 0], sofia: [-11, 0, E], seuthopolis: [0, 21, M], tarnovo: [0, -12, M], ephesus: [-2, 21, M], sardis: [11, 0], bursa: [10, 15], florence: [-11, 4, E], constantinople: [16, 1] }
+const PLACE = { amphipolis: [-4, 27, M], thessalonica: [-11, 13, E], pangaion: [-9, -6, E], philippi: [10, -7], corinth: [-11, -2, E], aegina: [-8, 16, E], athens: [11, 0], sofia: [-11, 0, E], seuthopolis: [0, 21, M], tarnovo: [0, -12, M], mesembria: [11, -6], ephesus: [-2, 21, M], sardis: [11, 0], bursa: [10, 15], florence: [-11, 4, E], constantinople: [16, 1] }
 const at = (k) => (view.value === 'med' && PLACE[k]) || [11, 4]
 </script>
 <template>

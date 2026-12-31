@@ -1,13 +1,13 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { symOutlinedSearch } from '@quasar/extras/material-symbols-outlined'
 import EmptyState from '@/components/common/EmptyState.vue'
 import { TERMS } from '@/data/explore'
 import { useText } from '@/composables/useText'
-import bg from '@/i18n/bg/dictionary.js'
-import en from '@/i18n/en/dictionary.js'
-const { t, tx, tag, locale } = useText(); const q = ref('')
-const other = (id) => (locale.value === 'bg' ? en : bg)[id][0]
+const { t, tx, tag, locale } = useText(); const route = useRoute(); const q = ref(route.query.q || ''); watch(() => route.query.q, (v) => { if (v) q.value = v })
+const pair = ref({}); const other = (id) => pair.value[id]?.[0] || '' // the same term in the other language, loaded on demand
+watch(locale, async (l) => { pair.value = (await (l === 'bg' ? import('@/i18n/en/dictionary.js') : import('@/i18n/bg/dictionary.js'))).default }, { immediate: true })
 const groups = computed(() => { const s = (q.value || '').trim().toLocaleLowerCase(tag.value); const l = TERMS.map((id) => ({ id, n: tx(`terms.${id}`)[0], d: tx(`terms.${id}`)[1], o: other(id) })).filter((x) => !s || `${x.n} ${x.d} ${x.o}`.toLocaleLowerCase(tag.value).includes(s)).sort((a, b) => a.n.localeCompare(b.n, tag.value)); const m = new Map(); for (const x of l) { const k = x.n[0].toLocaleUpperCase(tag.value); if (!m.has(k)) m.set(k, []); m.get(k).push(x) } return [...m] })
 </script>
 <template>

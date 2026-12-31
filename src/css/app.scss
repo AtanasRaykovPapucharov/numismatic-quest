@@ -3,16 +3,16 @@
    Light theme = the same museum by day.
 ------------------------------------------------------------------- */
 :root {
-  --bg: #f0e6cf; --bg-2: #e7dabd; --panel: #f8f1df; --ink: #1b263b; --dim: #5c5a50; --line: rgba(96, 70, 24, .30); --line-soft: rgba(96, 70, 24, .15);
+  --bg: #f0e6cf; --bg-2: #e7dabd; --panel: #f8f1df; --ink: #1b263b; --dim: #54524a; --line: rgba(96, 70, 24, .30); --line-soft: rgba(96, 70, 24, .15);
   --gold: #7d5916; --gold-fill: #b48a3c; --seal: #8f3325; --verd: #356450; --tray: #22334f; --tray-2: #1a2840; --on-tray: #ece2c9;
   --paper: #f8f1df; --paper-ink: #241f18; --paper-dim: #665d4b; --paper-line: rgba(96, 70, 24, .32);
-  --display: 'Forum', 'Times New Roman', serif; --read: 'Vollkorn', Georgia, serif; --ui: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --ghost: .09; --display: 'Forum', 'Times New Roman', serif; --read: 'Vollkorn', Georgia, serif; --ui: 'Alegreya Sans', 'Segoe UI', sans-serif;
   --shadow: 0 18px 40px -18px rgba(30, 22, 8, .45); --coin-shadow: drop-shadow(0 7px 7px rgba(30, 20, 6, .38));
 }
 .body--dark {
   --bg: #0f1828; --bg-2: #0b1220; --panel: #162238; --ink: #ece3cd; --dim: #aca892; --line: rgba(207, 166, 83, .30); --line-soft: rgba(207, 166, 83, .14);
   --gold: #d3ab5b; --gold-fill: #c79c49; --seal: #d2705c; --verd: #86b8a0; --tray: #18263f; --tray-2: #101a2d; --on-tray: #ece2c9;
-  --paper: #eee3c9; --shadow: 0 22px 50px -18px rgba(0, 0, 0, .75); --coin-shadow: drop-shadow(0 9px 9px rgba(0, 0, 0, .55));
+  --ghost: .17; --paper: #eee3c9; --shadow: 0 22px 50px -18px rgba(0, 0, 0, .75); --coin-shadow: drop-shadow(0 9px 9px rgba(0, 0, 0, .55));
 }
 html { scroll-padding-top: 84px; }
 body { background: var(--bg); color: var(--ink); font-family: var(--ui); -webkit-font-smoothing: antialiased; }

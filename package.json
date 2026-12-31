@@ -1,6 +1,6 @@
 {
   "name": "numismatic-quest",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Интерактивна книга-игра и колекционерска платформа за нумизматика (BG/EN)",
   "productName": "Изгубеното наследство",
   "type": "module",
@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "quasar dev",
     "build": "quasar build",
+    "build:pwa": "quasar build -m pwa",
+    "build:single": "SINGLE=1 quasar build",
+    "test:math": "node tools/check-math.mjs",
     "test:content": "node tools/check-content.mjs",
     "postinstall": "quasar prepare --silent"
   },

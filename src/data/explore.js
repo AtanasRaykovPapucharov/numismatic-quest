@@ -9,7 +9,7 @@ export const DAYS = [
   { id: 'levLaw', d: '06-04', y: 1880, c: 'bg-1-lev-1882', os: true }, { id: 'eagle21', d: '06-08', y: 2021, c: 'double-eagle-1933' },
   { id: 'denom', d: '07-05', y: 1999, c: 'bg-1-lev-2002' }, { id: 'eagle02', d: '07-30', y: 2002, c: 'double-eagle-1933' },
   { id: 'nixon', d: '08-15', y: 1971 }, { id: 'black', d: '09-16', y: 1992 },
-  { id: 'eidsale', d: '10-29', y: 2020, c: 'ides-of-march' }, { id: 'ducat', d: '10-31', y: 1284, c: 'venice-grosso' },
+  { id: 'eidsale', d: '10-29', y: 2020, c: 'ides-of-march' }, { id: 'ducat', d: '10-31', y: 1284, c: 'venice-ducat' },
   { id: 'panagyurishte', d: '12-08', y: 1949, c: 'apollonia-anchor' }, { id: 'lmu', d: '12-23', y: 1865, c: 'bg-1-lev-1882' },
   { id: 'coronation', d: '12-25', y: 800, c: 'charlemagne-denier' }, { id: 'lastlev', d: '12-31', y: 2025, c: 'bg-1-lev-2002' },
   { id: 'rates', d: '12-31', y: 1998 }

@@ -1,28 +1,23 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import CoinFace from '@/components/coins/CoinFace.vue'
-import { QUESTIONS } from '@/data/quizzes'
-import { CIVS } from '@/data/coins'
+import { COINS } from '@/data/coins'
 import { useCoinsStore } from '@/stores/coins'
 import { useQuizStore } from '@/stores/quiz'
-import { useText, shuffle } from '@/composables/useText'
+import { useTrainerStore } from '@/stores/trainer'
+import { useText } from '@/composables/useText'
+import { pictures, authored, dailySet } from '@/composables/useQuestions'
+import { random } from '@/composables/useRandom'
+import { dayNumber } from '@/composables/useDates'
 const props = defineProps({ cat: { type: String, required: true }, lvl: { type: Number, required: true } })
 const emit = defineEmits(['exit', 'again'])
 const { t, tx, coin, num } = useText(); const coins = useCoinsStore(); const store = useQuizStore()
 const N = 6; const items = ref([]); const i = ref(0); const picked = ref(null); const right = ref(0); const points = ref(0); const chain = ref(0); const result = ref(null)
 
-/** Picture questions are generated from the catalogue: harder levels bring closer distractors and the reverse side. */
-function generated () {
-  return shuffle(coins.visible).slice(0, N).map((c) => {
-    const side = props.lvl === 1 ? 'obv' : Math.random() < 0.5 ? 'obv' : 'rev'
-    if (props.cat === 'period') return { kind: 'period', id: c.id, coin: c.id, side, options: shuffle([c.civ, ...shuffle(CIVS.filter((x) => x !== c.civ)).slice(0, props.lvl + 1)]), answer: c.civ }
-    const near = coins.visible.filter((x) => x.id !== c.id && (props.lvl === 1 || x.civ === c.civ || x.metal === c.metal)); const rest = coins.visible.filter((x) => x.id !== c.id && !near.includes(x))
-    return { kind: 'identify', id: c.id, coin: c.id, side, options: shuffle([c.id, ...[...shuffle(near), ...shuffle(rest)].slice(0, 3).map((x) => x.id)]), answer: c.id }
-  })
-}
-function authored () {
-  const all = QUESTIONS.filter((q) => q.cat === props.cat); const main = shuffle(all.filter((q) => q.lvl <= props.lvl)); const extra = shuffle(all.filter((q) => q.lvl > props.lvl)).sort((a, b) => a.lvl - b.lvl)
-  return [...main, ...extra].slice(0, N).sort((a, b) => a.lvl - b.lvl).map((q) => ({ ...q, kind: 'text', options: shuffle(tx(`quizzes.${q.id}`)[1].map((_, k) => k)), answer: 0 }))
+const daily = computed(() => props.cat === 'daily'); const marks = []
+function build () {
+  if (daily.value) return dailySet({ pool: COINS.filter((c) => !c.secret), tx, rnd: random(dayNumber() * 2654435761) }) // same set for everyone, so secret coins never depend on progress
+  return ['identify', 'period'].includes(props.cat) ? pictures({ kind: props.cat, pool: coins.visible, n: N, lvl: props.lvl }) : authored({ cat: props.cat, lvl: props.lvl, n: N, tx })
 }
 const q = computed(() => items.value[i.value])
 const title = computed(() => (q.value.kind === 'text' ? tx(`quizzes.${q.value.id}`)[0] : t(`quiz.ask.${q.value.kind}`)))
@@ -30,17 +25,17 @@ const optText = (o) => (q.value.kind === 'text' ? tx(`quizzes.${q.value.id}`)[1]
 const why = computed(() => (q.value.kind === 'text' ? tx(`quizzes.${q.value.id}`)[2] : `${coin(q.value.id).name}, ${coin(q.value.id).date}. ${coin(q.value.id).why}`))
 function pick (o) {
   if (picked.value !== null) return
-  picked.value = o
+  picked.value = o; marks.push(o === q.value.answer ? 1 : 0)
   if (o === q.value.answer) { right.value++; chain.value++; points.value += 10 * props.lvl + Math.min(chain.value - 1, 3) * 5 } else chain.value = 0
 }
-function next () { window.scrollTo({ top: 0 }); if (i.value + 1 < items.value.length) { i.value++; picked.value = null } else result.value = store.finish({ cat: props.cat, lvl: props.lvl, right: right.value, total: items.value.length, points: points.value }) }
+function next () { window.scrollTo({ top: 0 }); if (i.value + 1 < items.value.length) { i.value++; picked.value = null } else if (daily.value) { useTrainerStore().finishDaily(marks); emit('exit') } else result.value = store.finish({ cat: props.cat, lvl: props.lvl, right: right.value, total: items.value.length, points: points.value }) }
 function key (e) { if (result.value || e.target.closest?.('input,textarea')) return; const n = +e.key; if (n >= 1 && n <= q.value.options.length) pick(q.value.options[n - 1]) }
-onMounted(() => { items.value = ['identify', 'period'].includes(props.cat) ? generated() : authored(); window.addEventListener('keydown', key) })
+onMounted(() => { items.value = build(); window.addEventListener('keydown', key) })
 onBeforeUnmount(() => window.removeEventListener('keydown', key))
 </script>
 <template>
   <div v-if="q && !result" class="quiz">
-    <header><span>{{ t(`quiz.cat.${cat}`) }}, {{ t(`quiz.lvl.${lvl}`).toLowerCase() }}</span><span>{{ t('quiz.points', { n: num(points) }) }}</span><button type="button" class="link" @click="emit('exit')">{{ t('quiz.leave') }}</button></header>
+    <header><span>{{ daily ? t('nav.daily') : `${t(`quiz.cat.${cat}`)}, ${t(`quiz.lvl.${lvl}`).toLowerCase()}` }}</span><span>{{ t('quiz.points', { n: num(points) }) }}</span><button type="button" class="link" @click="emit('exit')">{{ t('quiz.leave') }}</button></header>
     <div class="bar" role="progressbar" :aria-valuenow="i + 1" :aria-valuemax="items.length" :aria-label="t('quiz.progress', { a: i + 1, b: items.length })"><i v-for="k in items.length" :key="k" :class="{ on: k <= i + (picked !== null ? 1 : 0) }" /></div>
     <transition name="turn" mode="out-in"><div :key="i" class="card" :class="{ pic: q.coin }">
       <div v-if="q.coin" class="tray see"><CoinFace :id="q.coin" :side="q.side" :alt="t('quiz.pic')" /></div>

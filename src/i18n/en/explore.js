@@ -22,13 +22,13 @@ export default {
     'The letter M on a Byzantine follis is not an initial but the number 40.', 'The Athenian owl reappears on the Greek one-euro coin.',
     'The words grosh, groat and Groschen all come from Latin grossus, “thick”.', 'The Chinese coin with a square hole hardly changed for nearly 1,300 years.',
     'Ivan Asen II’s gold perpera is known from a single specimen.', 'The Nordic gold in euro cents contains no gold at all.',
-    'In 1880 a member of parliament disapproved of the word stotinka. It lasted to the very end of the lev.', 'The reeded edge was invented against people with a file in their pocket.',
+    'In 1880 a member of parliament disapproved of the word stotinka. Today it is written on the Bulgarian euro cents.', 'The reeded edge was invented against people with a file in their pocket.',
     'Corinthian coins were called “colts” because of Pegasus.', 'A cleaned coin is almost always worth less than a dirty one.',
     'Akçe means “little white one”. Its Greek name, aspron, also comes from “white”.', '445,500 double eagles were struck in 1933, and officially not one was ever issued.',
     'The word “money” comes from the title of a goddess: Juno Moneta.', 'The Madara Rider moved from leva to cents without getting off his horse.'
   ],
   civs: {
-    greece: { n: 'Ancient Greece', span: '7th – 1st c. BC', t: 'There is no single Greek coin but hundreds. Each city decided for itself what to show and which standard to follow. What they shared was the silver drachm and the habit of letting a city speak through a symbol.', u: ['Tetradrachm = 4 drachms', 'Stater = 2 drachms (Attic)', 'Drachm = 6 obols', 'Obol: a handful of greens at the market'] },
+    greece: { n: 'Ancient Greece', span: '7th – 1st c. BC', t: 'There is no single Greek coin but hundreds. Each city decided for itself what to show and which standard to follow. What they shared was the silver drachm and the habit of letting a city speak through a symbol.', u: ['Tetradrachm = 4 drachms', 'Stater = 2 drachms (Attic)', 'Drachm = 6 obols', 'Obol: small silver for everyday purchases'] },
     rome: { n: 'Ancient Rome', span: '3rd c. BC – 5th c. AD', t: 'Rome sorted the world into denominations. Bronze served the market, silver the army, gold the state. When the silver ran out, so did the trust.', u: ['Aureus = 25 denarii', 'Denarius = 4 sestertii', 'Sestertius = 4 asses', 'Solidus: from Constantine onward'] },
     thrace: { n: 'Ancient Thrace', span: '6th c. BC – 1st c. AD', t: 'Tribal silver for diplomacy, royal bronze for the army, and Greek cities along the coast. Thrace used coins without giving up the precious vessel and the gift.', u: ['Dodecadrachm ≈ 40 g of silver', 'Drachm of Apollonia ≈ 3.3 g', 'Royal bronze with the name in the genitive'] },
     byzantium: { n: 'Byzantium', span: '498 – 1453', t: 'The gold was unshakeable, the copper was marked with numbers and the image was a matter of faith. Constantinople set the measure by which its neighbours cut their own coins.', u: ['Solidus (nomisma) ≈ 4.4 g of gold', 'Follis M = 40 nummi', 'K = 20 · I = 10 · E = 5', 'Hyperpyron: after 1092'] },

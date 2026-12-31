@@ -69,7 +69,7 @@ def main(only=None):
                 rgb=shade(nx,ny,nz,cav,we,c['metal'],noise,bi)
                 rgb*=(1-.5*np.exp(-np.clip(dd,0,None)/7))[...,None]
                 al=np.clip(dd/px+.5,0,1)
-                im=Image.fromarray((np.dstack([rgb,al])*255).astype('uint8'),'RGBA');im.resize((400,400),Image.LANCZOS).save(f'{OUT}/{id}-{side}.webp',quality=84,method=6)
+                im=Image.fromarray((np.dstack([rgb,al])*255).astype('uint8'),'RGBA');im.resize((400,400),Image.LANCZOS).save(f'{OUT}/{id}-{side}.webp',quality=84,method=6);im.resize((200,200),Image.LANCZOS).save(f'{OUT}/{id}-{side}-s.webp',quality=80,method=6)
                 if os.environ.get('N','1')=='1':
                     nm=np.dstack([nx*.5+.5,ny*.5+.5,1-np.clip(cav*1.0+noise*.0,0,1)]);bg=al[...,None];nm=nm*bg+np.array([.5,.5,1])*(1-bg)
                     Image.fromarray((nm*255).astype('uint8')).resize((512,512),Image.LANCZOS).save(f'{OUT}/{id}-{side}-n.jpg',quality=84,subsampling=0)

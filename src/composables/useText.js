@@ -7,7 +7,7 @@ const walk = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]
 /** t() for interface strings, tx() for raw content trees, plus locale-aware formatters. */
 export function useText () {
   const { t, locale, getLocaleMessage } = useI18n({ useScope: 'global' })
-  const tx = (path) => walk(getLocaleMessage(locale.value), path) ?? walk(getLocaleMessage('bg'), path)
+  const tx = (path) => walk(getLocaleMessage(locale.value), path)
   const coin = (id) => tx(`coins.${id}`) || {}
   const tag = computed(() => (locale.value === 'bg' ? 'bg-BG' : 'en-GB'))
   const num = (n, o) => (n == null || n === '' ? '—' : new Intl.NumberFormat(tag.value, o).format(n))
