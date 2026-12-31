@@ -30,7 +30,7 @@ export default defineConfig(() => ({
       o.globPatterns = ['**/*.{js,css,html,woff2}', 'coins/*-s.webp', 'icons/icon-192x192.png']
       o.skipWaiting = o.clientsClaim = true
       o.cleanupOutdatedCaches = true
-      o.runtimeCaching = [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(coins|plates|icons)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'pictures', expiration: { maxEntries: 400 } } }]
+      o.runtimeCaching = [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(coins|photos|plates|icons)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'pictures', expiration: { maxEntries: 400 } } }]
     }
   }
 }))

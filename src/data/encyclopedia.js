@@ -6,6 +6,7 @@ export const ARTICLES = [
   { id: 'thracian', g: 'eras', plate: 'thrace', coins: ['arrowhead-money', 'derrones-oxcart', 'apollonia-anchor', 'mesembria-helmet', 'seuthes-rider'], refs: ['yurukovaThr', 'dimitrovPenchev', 'cn'] },
   { id: 'byzantine', g: 'eras', plate: 'constantinople', coins: ['anastasius-follis', 'justinian-christ', 'anonymous-follis', 'alexios-hyperpyron'], refs: ['grierson', 'hendy', 'doaks'] },
   { id: 'bulgarian', g: 'eras', plate: 'tarnovo', coins: ['asen-perpera', 'svetoslav-grosh', 'alexander-grosh', 'bg-10-stotinki-1881', 'bg-1-lev-1882', 'bg-5-leva-1885', 'bg-100-leva-1894'], refs: ['yurukovaPenchev', 'bnbCoins', 'btaLev', 'capitalLev'] },
+  { id: 'levmetal', g: 'eras', plate: 'modern', coins: ['bg-1-lev-1882', 'bg-5-leva-1885', 'bg-100-leva-1894', 'bg-10-stotinki-1881'], refs: ['bnbCat1'] },
   { id: 'medieval', g: 'eras', plate: 'medieval', coins: ['charlemagne-denier', 'venice-grosso', 'florence-florin', 'venice-ducat', 'gros-tournois'], refs: ['spufford', 'mec', 'grierson75'] },
   { id: 'modern', g: 'eras', plate: 'modern', coins: ['pillar-dollar', 'mecidiye-kurus', 'double-eagle-1933', 'bg-euro-2026'], refs: ['bnbCoins', 'bnbEuro', 'smithsonian33'] },
   { id: 'minting', g: 'craft', plate: 'mint', coins: ['athens-owl', 'seuthes-rider', 'kaiyuan-tongbao', 'bg-1-lev-1882'], refs: ['grierson75', 'howgego', 'hartill'] },

@@ -18,10 +18,11 @@ export const useCollectionStore = defineStore('collection', {
   },
   actions: {
     seed () { if (this.seeded) return; this.items = SAMPLE_ITEMS.map((i) => ({ ...i, id: `sample-${i.obv.slice(4)}`, sample: true })); this.seeded = true },
+    blank: () => ({ name: '', denom: '', country: 'BG', civ: 'modernbg', year: null, metal: 'silver', weight: null, diameter: null, grade: 'VF', value: null, price: null, acquired: today(), notes: '', provenance: '', fav: false, obv: '', rev: '' }),
     /** Prefill for "add to my collection" from a catalogue page. */
     draftFrom (coinId, text) {
       const c = COIN_BY_ID[coinId]
-      return { name: text?.name || '', denom: text?.denom || '', country: c.country, civ: c.civ, year: c.y, metal: c.metal, weight: c.w, diameter: c.d, grade: 'VF', value: null, price: null, acquired: today(), notes: '', provenance: '', fav: false, obv: `ref:${coinId}`, rev: `ref:${coinId}` }
+      return { name: text?.name || '', denom: text?.denom || '', country: c.country, civ: c.civ, year: c.y, metal: c.metal, weight: c.w, diameter: c.d, grade: 'VF', value: null, price: null, acquired: today(), notes: '', provenance: '', fav: false, obv: `ref:${coinId}`, rev: `ref:${coinId}`, ...(c.reg ? { reg: c.reg } : {}) }
     },
     save (item) {
       const i = this.items.findIndex((x) => x.id === item.id)

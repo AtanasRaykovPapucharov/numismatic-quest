@@ -12,6 +12,7 @@ import EvidenceTag from '@/components/common/EvidenceTag.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import SectionHead from '@/components/common/SectionHead.vue'
 import CoinForm from '@/components/collection/CoinForm.vue'
+import { PHOTOS } from '@/data/photos'
 import { COIN_BY_ID, COINS } from '@/data/coins'
 import { ARTICLES } from '@/data/encyclopedia'
 import { useCoinsStore } from '@/stores/coins'
@@ -25,7 +26,7 @@ const draft = ref(null)
 const order = COINS.map((k) => k.id); const near = computed(() => COINS.filter((k) => k.id !== props.id && k.civ === c.value.civ && !store.isLocked(k.id)).slice(0, 4)); const arts = computed(() => ARTICLES.filter((a) => a.coins.includes(props.id)))
 const step = (d) => { const i = order.indexOf(props.id); let j = i; do { j = (j + d + order.length) % order.length } while (store.isLocked(order[j])); return `/catalogue/${order[j]}` }
 const about = (v, u) => (v == null ? t('coin.unknown') : `${c.value.approx ? `${t('coin.about')} ` : ''}${t(u, { n: num(v) })}`)
-const rows = computed(() => [['civ', t(`civ.${c.value.civ}`)], ['date', x.value.date], ['denom', x.value.denom], ['metal', t(`metal.${c.value.metal}`)], ['weight', about(c.value.w, 'unit.g')], ['diameter', about(c.value.d, 'unit.mm')], ['mint', x.value.mint], ['today', country(c.value.country)], ['rarity', x.value.rar || t('coin.noRarity')]])
+const rows = computed(() => [['civ', t(`civ.${c.value.civ}`)], ['date', x.value.date], ['denom', x.value.denom], ['metal', t(`metal.${c.value.metal}`)], ['weight', about(c.value.w, 'unit.g')], ['diameter', about(c.value.d, 'unit.mm')], ['mint', x.value.mint], ...(c.value.n ? [['mintage', num(c.value.n)]] : []), ...(x.value.by ? [['design', x.value.by]] : []), ['today', country(c.value.country)], ['rarity', x.value.rar || t('coin.noRarity')]])
 function toggle () { store.toggleFavourite(props.id); $q.notify({ message: t(fav.value ? 'toast.favOn' : 'toast.favOff'), color: 'secondary', timeout: 1600 }) }
 function compare () { store.setCompare(0, props.id); if (store.compare[1] === props.id) store.setCompare(1, order.find((o) => o !== props.id && !store.isLocked(o))); router.push('/compare') }
 function add () { draft.value = col.draftFrom(props.id, x.value); adding.value = true }
@@ -42,7 +43,7 @@ function save (item) { const id = col.save(item); adding.value = false; $q.notif
       <article class="edge"><h3>{{ t('coin.edge') }}</h3><CoinEdge :id="id" /></article>
       <article v-if="x.note" class="nt"><EvidenceTag :kind="x.note.k" /><p class="read">{{ x.note.t }}</p></article>
       <CommonsPhotos class="ph" :query="english" /></div>
-      <aside><dl><div v-for="[k, v] in rows" :key="k"><dt>{{ t(`field.${k}`) }}</dt><dd>{{ v }}</dd></div></dl><p class="art">{{ t(c.art === 'scheme' ? 'art.scheme' : 'art.recon') }}</p><template v-if="arts.length"><h3>{{ t('coin.articles') }}</h3><ul class="ar"><li v-for="a in arts" :key="a.id"><router-link class="link" :to="`/encyclopedia/${a.id}`">{{ tx(`articles.${a.id}.title`) }}</router-link></li></ul></template><SourceList :refs="c.refs" /></aside></section>
+      <aside><dl><div v-for="[k, v] in rows" :key="k"><dt>{{ t(`field.${k}`) }}</dt><dd>{{ v }}</dd></div></dl><p class="art">{{ t(PHOTOS[id] ? 'art.photo' : c.art === 'scheme' ? 'art.scheme' : 'art.recon') }}</p><template v-if="arts.length"><h3>{{ t('coin.articles') }}</h3><ul class="ar"><li v-for="a in arts" :key="a.id"><router-link class="link" :to="`/encyclopedia/${a.id}`">{{ tx(`articles.${a.id}.title`) }}</router-link></li></ul></template><p v-if="c.reg" class="ar"><router-link class="link" :to="{ path: '/register', query: { id: c.reg } }">{{ t('reg.open') }}</router-link></p><SourceList :refs="c.refs" /></aside></section>
     <section v-if="near.length" class="shell"><SectionHead :title="t('coin.near')" :to="{ path: '/catalogue', query: { civ: c.civ } }" :more="t('coin.allCiv')" /><div class="rec"><CoinPlateItem v-for="k in near" :id="k.id" :key="k.id" /></div></section>
     <nav class="shell pn"><router-link class="link" :to="step(-1)">{{ t('common.prev') }}</router-link><router-link class="link" :to="step(1)">{{ t('common.next') }}</router-link></nav>
     <q-dialog v-model="adding" :maximized="$q.screen.lt.sm" persistent><CoinForm :item="draft" @save="save" @close="adding = false" /></q-dialog>

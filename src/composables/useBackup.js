@@ -1,5 +1,5 @@
 import { PREFIX, clearAll, flush, freeze } from '@/stores/persist'
-const STORES = ['app', 'user', 'coins', 'book', 'quiz', 'hunts', 'journal', 'achievements', 'collection', 'trainer', 'mint']
+const STORES = ['app', 'user', 'coins', 'book', 'quiz', 'hunts', 'journal', 'achievements', 'collection', 'trainer', 'mint', 'register']
 /** Inside an embedded viewer downloads are blocked, so the interface offers copy and paste instead. */
 export const embedded = (() => { try { return window.self !== window.top } catch { return true } })()
 export function saveFile (name, text, type) {

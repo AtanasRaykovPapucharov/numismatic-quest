@@ -12,12 +12,13 @@ import { useBookStore } from '@/stores/book'
 import { useJournalStore } from '@/stores/journal'
 import { useCollectionStore } from '@/stores/collection'
 import { useText } from '@/composables/useText'
+import { useRegister } from '@/composables/useRegister'
 import { useItemText } from '@/composables/useItemText'
 const props = defineProps({ modelValue: Boolean, pages: { type: Array, required: true } })
 const emit = defineEmits(['update:modelValue'])
 const coins = useCoinsStore(); const book = useBookStore(); const j = useJournalStore(); const col = useCollectionStore(); const router = useRouter(); const { t, tx, tag, coin, roman, haystack, year } = useText(); const { title } = useItemText()
 const q = ref(''); const at = ref(0); const box = ref(null); const list = ref(null)
-const strip = (s) => s.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/\*/g, '')
+const reg = useRegister(); const strip = (s) => s.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/\*/g, '')
 const low = (s) => String(s || '').toLocaleLowerCase(tag.value)
 // Built when the dialog opens, not on every key press.
 const index = computed(() => (!props.modelValue ? [] : [
@@ -26,12 +27,13 @@ const index = computed(() => (!props.modelValue ? [] : [
   ...CHAPTERS.filter((c) => book.isUnlocked(c.id)).map((c) => ({ g: 'chapter', n: `${roman(c.n)}. ${tx(`story.${c.id}.title`)}`, s: tx(`story.${c.id}.era`), body: low(tx(`story.${c.id}.lead`)), to: `/book/${c.id}` })),
   ...ARTICLES.map((a) => ({ g: 'article', n: tx(`articles.${a.id}.title`), body: low(strip(JSON.stringify(tx(`articles.${a.id}`)))), to: `/encyclopedia/${a.id}` })),
   ...TERMS.map((id) => ({ g: 'term', n: tx(`terms.${id}`)[0], s: tx(`terms.${id}`)[1], body: low(tx(`terms.${id}`)[1]), to: { path: '/dictionary', query: { q: tx(`terms.${id}`)[0] } } })),
+  ...(reg.ready.value ? reg.rows.value : []).map((r) => ({ g: 'reg', n: reg.name(r), s: reg.theme(r) || reg.metalName(r), body: low(`${reg.theme(r)} ${reg.designer(r)} ${reg.variant(r)}`), to: { path: '/register', query: { id: r.id } } })),
   ...col.items.map((i) => ({ g: 'item', n: title(i), s: i.year ? year(i.year) : '', body: low([i.notes, i.provenance, i.denom].join(' ')), to: `/collection/${i.id}` })),
   ...j.entries.map((e) => ({ g: 'entry', n: e.title || e.text.slice(0, 60), body: low(e.text), to: '/journal' }))
 ].map((x) => ({ ...x, l: low(x.n) }))))
 const hits = computed(() => {
   const words = low(q.value).trim().split(/\s+/).filter(Boolean); if (!words.length) return []
-  const score = (x) => { let s = 0; for (const w of words) { const i = x.l.indexOf(w); if (i === 0) s += 6; else if (i > 0) s += /[\s(„“"-]/.test(x.l[i - 1]) ? 4 : 2; else if (x.body?.includes(w)) s += 1; else return 0 } return s }
+  const score = (x) => { let s = 0; for (const w of words) { const i = x.l.indexOf(w); if (i === 0) s += 6; else if (i > 0) s += /[\s(„“"-]/.test(x.l[i - 1]) ? 4 : 2; else if (x.body?.includes(w)) s += /[\s(„“"-]/.test(x.body[x.body.indexOf(w) - 1] || ' ') ? 3 : 1; else return 0 } return s }
   return index.value.map((x) => ({ x, s: score(x) })).filter((r) => r.s).sort((a, b) => b.s - a.s).slice(0, 24).map((r) => r.x)
 })
 watch(q, () => { at.value = 0 }); watch(() => props.modelValue, (v) => { if (v) { q.value = ''; at.value = 0 } })

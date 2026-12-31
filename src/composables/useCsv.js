@@ -1,6 +1,6 @@
 /** Spreadsheet exchange. Semicolons, because Excel with Bulgarian settings expects them; import accepts , ; and tab. */
 import { CIVS, METALS } from '@/data/coins'
-export const COLUMNS = ['name', 'denom', 'country', 'civ', 'year', 'metal', 'weight', 'diameter', 'grade', 'value', 'price', 'acquired', 'provenance', 'notes', 'fav']
+export const COLUMNS = ['name', 'denom', 'country', 'civ', 'year', 'metal', 'weight', 'diameter', 'grade', 'value', 'price', 'acquired', 'provenance', 'notes', 'fav', 'reg']
 const GRADES = ['G', 'VG', 'F', 'VF', 'XF', 'AU', 'UNC', 'PF']; const NUM = ['year', 'weight', 'diameter', 'value', 'price']
 const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = `'${s}`; return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s }
 export const toCsv = (items) => [COLUMNS.join(';'), ...items.map((i) => COLUMNS.map((c) => cell(c === 'fav' ? (i.fav ? 1 : 0) : i[c])).join(';'))].join('\r\n')
@@ -16,7 +16,7 @@ export function fromCsv (text) {
     const o = { name: '', denom: '', country: 'other', civ: 'world', year: null, metal: 'other', weight: null, diameter: null, grade: 'VF', value: null, price: null, acquired: '', provenance: '', notes: '', fav: false, obv: '', rev: '' }
     cols.forEach((c, i) => {
       const s = (r[i] || '').trim().replace(/^'(?=[=+\-@])/, ''); if (!s || !COLUMNS.includes(c)) return
-      if (NUM.includes(c)) { const n = Number(s.replace(/\s/g, '').replace(',', '.')); if (Number.isFinite(n) && (c === 'year' ? Number.isInteger(n) && n !== 0 : n >= 0)) o[c] = n } else if (c === 'fav') o.fav = /^(1|true|да|yes)$/i.test(s); else if (c === 'civ') { if (CIVS.includes(s)) o.civ = s } else if (c === 'metal') { if (METALS.includes(s)) o.metal = s } else if (c === 'grade') { if (GRADES.includes(s.toUpperCase())) o.grade = s.toUpperCase() } else if (c === 'acquired') { if (/^\d{4}-\d{2}-\d{2}$/.test(s)) o.acquired = s } else if (c === 'country') { if (/^[A-Z]{2}$/.test(s)) o.country = s } else o[c] = s.slice(0, c === 'notes' ? 2000 : 200)
+      if (NUM.includes(c)) { const n = Number(s.replace(/\s/g, '').replace(',', '.')); if (Number.isFinite(n) && (c === 'year' ? Number.isInteger(n) && n !== 0 : n >= 0)) o[c] = n } else if (c === 'fav') o.fav = /^(1|true|да|yes)$/i.test(s); else if (c === 'civ') { if (CIVS.includes(s)) o.civ = s } else if (c === 'metal') { if (METALS.includes(s)) o.metal = s } else if (c === 'grade') { if (GRADES.includes(s.toUpperCase())) o.grade = s.toUpperCase() } else if (c === 'acquired') { if (/^\d{4}-\d{2}-\d{2}$/.test(s)) o.acquired = s } else if (c === 'reg') { if (/^(18|19)\d\d-[\d_]+[sl](-[a-z])?$/.test(s)) o.reg = s } else if (c === 'country') { if (/^[A-Z]{2}$/.test(s)) o.country = s } else o[c] = s.slice(0, c === 'notes' ? 2000 : 200)
     })
     return o
   }).filter((o) => o.name)

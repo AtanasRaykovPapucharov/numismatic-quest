@@ -8,6 +8,7 @@ import { useHuntStore } from './hunts'
 import { useJournalStore } from './journal'
 import { useCollectionStore } from './collection'
 import { useUserStore } from './user'
+import { useRegisterStore } from './register'
 import { useMintStore } from './mint'
 import { useTrainerStore } from './trainer'
 
@@ -19,14 +20,14 @@ export const useAchievementStore = defineStore('achievements', {
     levelShare () { const a = LEVELS[this.level]; const b = LEVELS[this.level + 1]; return b ? (this.xp - a) / (b - a) : 1 },
     nextAt () { return LEVELS[this.level + 1] ?? null },
     metrics () {
-      const book = useBookStore(); const coins = useCoinsStore(); const quiz = useQuizStore(); const hunts = useHuntStore(); const j = useJournalStore(); const col = useCollectionStore(); const u = useUserStore(); const mint = useMintStore(); const tr = useTrainerStore()
+      const book = useBookStore(); const coins = useCoinsStore(); const quiz = useQuizStore(); const hunts = useHuntStore(); const j = useJournalStore(); const col = useCollectionStore(); const u = useUserStore(); const mint = useMintStore(); const reg = useRegisterStore(); const tr = useTrainerStore()
       const own = col.items.filter((i) => !i.sample)
       return {
         discovered: coins.discovered.length, secret: coins.secret.filter((c) => coins.isFound(c.id)).length,
         chapters: Object.keys(book.progress).filter((k) => book.progress[k].done), endings: book.endings.length, notes: book.notes.length,
         articles: j.read.length, entries: j.entries.length, quizRuns: quiz.runs.length, perfect: quiz.perfect, quizCats: quiz.categories.length,
         hunts: hunts.done.length, cases: hunts.cases, owned: own.length, photos: own.filter((i) => i.obv?.startsWith('data:') || i.rev?.startsWith('data:')).length, streak: u.streak.best,
-        struck: mint.struck, bestStrike: mint.best, dailyDays: tr.daily.days, dailyBest: tr.daily.best, cards: tr.known
+        struck: mint.struck, bestStrike: mint.best, dailyDays: tr.daily.days, dailyBest: tr.daily.best, cards: tr.known, register: reg.count, duel: Math.max(reg.duel.n, reg.duel.w)
       }
     },
     list () { return ACHIEVEMENTS.map((a) => ({ ...a, at: this.unlocked[a.id] || null, now: Math.min(a.value(this.metrics), a.goal) })) },

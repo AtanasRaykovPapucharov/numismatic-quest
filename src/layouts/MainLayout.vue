@@ -15,8 +15,8 @@ const drawer = ref(false); const finding = ref(false); const everFound = ref(fal
 function keys (e) { if ((e.ctrlKey || e.metaKey) && e.code === 'KeyK') { e.preventDefault(); find() } else if (e.key === '/' && !e.target.closest?.('input,textarea,[contenteditable]')) { e.preventDefault(); find() } }
 onMounted(() => window.addEventListener('keydown', keys)); onBeforeUnmount(() => window.removeEventListener('keydown', keys))
 const main = [['book', '/book'], ['catalogue', '/catalogue'], ['encyclopedia', '/encyclopedia'], ['collection', '/collection'], ['museum', '/museum']]
-const play = [['daily', '/daily'], ['quiz', '/quiz'], ['mint', '/mint'], ['hunts', '/hunts'], ['detective', '/detective'], ['trainer', '/trainer'], ['achievements', '/achievements']]
-const explore = [['timeline', '/timeline'], ['map', '/map'], ['civs', '/civilizations'], ['compare', '/compare'], ['tools', '/tools'], ['dictionary', '/dictionary'], ['journal', '/journal']]
+const play = [['daily', '/daily'], ['quiz', '/quiz'], ['duel', '/duel'], ['mint', '/mint'], ['hunts', '/hunts'], ['detective', '/detective'], ['trainer', '/trainer'], ['achievements', '/achievements']]
+const explore = [['register', '/register'], ['timeline', '/timeline'], ['map', '/map'], ['civs', '/civilizations'], ['compare', '/compare'], ['tools', '/tools'], ['dictionary', '/dictionary'], ['journal', '/journal']]
 const tabs = [['home', '/', symOutlinedHome], ['book', '/book', symOutlinedMenuBook], ['catalogue', '/catalogue', symOutlinedToll], ['collection', '/collection', symOutlinedInventory2]]
 const groups = computed(() => [['nav.gMain', [['home', '/'], ...main]], ['nav.gPlay', play], ['nav.gExplore', explore]])
 const pages = [['home', '/'], ...main, ...play, ...explore, ['profile', '/profile']]

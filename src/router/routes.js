@@ -15,6 +15,8 @@ export default [{
     p('quiz', () => import('@/pages/QuizPage.vue'), 'nav.quiz'),
     p('hunts', () => import('@/pages/TreasureHuntPage.vue'), 'nav.hunts'),
     p('detective', () => import('@/pages/DetectivePage.vue'), 'nav.detective'),
+    p('register', () => import('@/pages/RegisterPage.vue'), 'nav.register'),
+    p('duel', () => import('@/pages/DuelPage.vue'), 'nav.duel'),
     p('mint', () => import('@/pages/MintPage.vue'), 'nav.mint'),
     p('daily', () => import('@/pages/DailyPage.vue'), 'nav.daily'),
     p('trainer', () => import('@/pages/TrainerPage.vue'), 'nav.trainer'),

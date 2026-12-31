@@ -1,16 +1,16 @@
 <script setup>
-import { reactive, ref, computed } from 'vue'
+import { reactive, ref, computed, defineAsyncComponent } from 'vue'
 import { symOutlinedAddAPhoto, symOutlinedClose, symOutlinedStar } from '@quasar/extras/material-symbols-outlined'
 import { CIVS, METALS } from '@/data/coins'
 import { useText } from '@/composables/useText'
 import { readPhoto } from '@/composables/usePhoto'
 import { today } from '@/composables/useDates'
+import { useCollectionStore } from '@/stores/collection'
 import CollectionImage from './CollectionImage.vue'
 const props = defineProps({ item: { type: Object, default: null } })
 const emit = defineEmits(['save', 'close'])
 const { t, country, tag } = useText()
-const blank = { name: '', denom: '', country: 'BG', civ: 'modernbg', year: null, metal: 'silver', weight: null, diameter: null, grade: 'VF', value: null, price: null, acquired: today(), notes: '', provenance: '', fav: false, obv: '', rev: '' }
-const f = reactive({ ...blank, ...(props.item || {}) }); const era = ref(f.year < 0 ? 'bc' : 'ad'); const yearAbs = ref(f.year == null ? null : Math.abs(f.year)); const form = ref(null); const busy = ref(''); const photoError = ref('')
+const f = reactive({ ...useCollectionStore().blank(), ...(props.item || {}) }); const era = ref(f.year < 0 ? 'bc' : 'ad'); const yearAbs = ref(f.year == null ? null : Math.abs(f.year)); const form = ref(null); const busy = ref(''); const photoError = ref('')
 const GRADES = ['G', 'VG', 'F', 'VF', 'XF', 'AU', 'UNC', 'PF']
 const CODES = 'AL AT AU BE BG BR BY CA CH CN CY CZ DE DK EE EG ES FI FR GB GE GR HR HU IE IL IN IR IT JP KR LT LV MA ME MK MT MX NL NO PL PT RO RS RU SA SE SI SK SY TN TR UA US ZA'.split(' ')
 const countries = computed(() => [...CODES.map((c) => ({ value: c, label: country(c) })).sort((a, b) => a.label.localeCompare(b.label, tag.value)), { value: 'other', label: t('metal.other') }])
@@ -21,6 +21,8 @@ const some = (max) => (v) => v === null || v === '' || (Number(v) > 0 && Number(
 const yr = (v) => v === null || v === '' || (Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= (era.value === 'bc' ? 800 : new Date().getFullYear() + 1)) || t('form.year')
 const past = (v) => !v || v <= today() || t('form.future')
 async function photo (side, e) { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; busy.value = side; photoError.value = ''; try { f[side] = await readPhoto(file) } catch (x) { photoError.value = t(x.message === 'type' ? 'form.photoType' : 'form.photoFail') } busy.value = '' }
+const RegisterPicker = defineAsyncComponent(() => import('@/components/register/RegisterPicker.vue')); const filled = ref('')
+function fill (row, label) { Object.assign(f, row); era.value = 'ad'; yearAbs.value = row.year; filled.value = label }
 const toNum = (v) => (v === null || v === '' ? null : Number(v))
 async function submit () {
   if (!(await form.value.validate(true))) return
@@ -34,6 +36,7 @@ async function submit () {
     <div class="scroll">
       <div class="photos"><div v-for="s in ['obv', 'rev']" :key="s"><label class="drop" :class="{ has: f[s] }"><input type="file" accept="image/*" class="sr" @change="photo(s, $event)"><CollectionImage v-if="f[s]" :src="f[s]" :side="s" /><span v-else><q-spinner v-if="busy === s" size="28px" /><q-icon v-else :name="symOutlinedAddAPhoto" size="30px" /></span><b>{{ t(`coin.${s}`) }}</b></label><button v-if="f[s]" type="button" class="link" @click="f[s] = ''">{{ t('form.removePhoto') }}</button></div></div>
       <p v-if="photoError" role="alert" class="err">{{ photoError }}</p>
+      <RegisterPicker class="rp" @fill="fill" /><p v-if="filled" class="ok" role="status">{{ t('reg.filled', { n: filled }) }}</p>
       <div class="grid">
         <q-input v-model="f.name" outlined class="full" :label="`${t('field.name')} *`" :rules="[req]" maxlength="120" />
         <q-input v-model="f.denom" outlined :label="t('field.denom')" maxlength="60" /><q-select v-model="f.country" outlined emit-value map-options :options="countries" :label="t('field.country')" />
@@ -53,6 +56,6 @@ async function submit () {
 <style scoped>
 .cfw { width: min(780px, 100vw); max-width: 780px !important; overflow: hidden; } .cf { display: flex; flex-direction: column; max-height: min(92vh, 900px); } header, footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); } footer { border: 0; border-top: 1px solid var(--line); justify-content: flex-end; } .scroll { overflow-y: auto; padding: 22px 24px; }
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; text-align: center; } .drop { display: grid; justify-items: center; gap: 8px; padding: 14px; border: 1px dashed var(--line); cursor: pointer; min-height: 170px; align-content: center; transition: border-color .2s; } .drop:hover, .drop:focus-within { border-color: var(--gold-fill); } .drop.has { border-style: solid; } .drop :deep(img), .drop :deep(.face) { width: 130px; height: 130px; object-fit: contain; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; } .full { grid-column: 1 / -1; } .yr { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .yr .seg { min-height: 56px; } .yr .segs { flex-wrap: nowrap; height: 56px; } .fav { justify-self: start; } .err { color: var(--seal); margin-bottom: 14px; font-size: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; } .full { grid-column: 1 / -1; } .yr { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .yr .seg { min-height: 56px; } .yr .segs { flex-wrap: nowrap; height: 56px; } .fav { justify-self: start; } .rp { margin-bottom: 22px; } .ok { color: var(--verd); font-size: 16px; margin: -8px 0 16px; } .err { color: var(--seal); margin-bottom: 14px; font-size: 16px; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } header, footer, .scroll { padding-inline: 16px; } .cf { max-height: 100dvh; height: 100dvh; } }
 </style>

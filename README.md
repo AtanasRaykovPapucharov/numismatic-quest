@@ -24,18 +24,21 @@ npm run test:math      # проверка на сметките в инстру�
 | --- | --- |
 | `src/data/` | Неезикови данни: монети, граф на историята, викторини, ловове, източници, карта |
 | `src/i18n/bg`, `src/i18n/en` | Всички текстове. `index.js` събира `ui`, `coins`, `story`, `encyclopedia`, `quizzes`, `hunts`, `achievements`, `dictionary`, `explore` |
-| `src/stores/` | Pinia: `app`, `user`, `book`, `coins`, `collection`, `quiz`, `hunts`, `achievements`, `journal`, `mint`, `trainer` и малкият плъгин `persist.js` |
+| `src/stores/` | Pinia: `app`, `user`, `book`, `coins`, `collection`, `quiz`, `hunts`, `achievements`, `journal`, `mint`, `trainer`, `register` и малкият плъгин `persist.js` |
 | `src/composables/` | Обща логика: релефен рендер (`useRelief`), сечене (`useStriker`), сметки (`useNumismath`), CSV, звук, четене на глас |
 | `src/components/` | `common`, `tools`, `coins`, `story`, `collection`, `quizzes`, `achievements` |
-| `src/pages/` | 26 страници |
+| `src/pages/` | 28 страници |
 | `public/coins`, `public/plates` | Реконструкции и гравюри |
 | `tools/` | `check-content.mjs` и `coin-forge/` — генераторът на изображенията |
 
 ## Как се добавя…
 
 - **Монета:** ред в `src/data/coins/index.js`, писмо в `src/data/scripts.js`, текст в `i18n/*/coins.js` и по три файла за страна в `public/coins`: `.webp` (400 px), `-s.webp` (200 px) и `-n.jpg` (карта на нормалите).
+- **Българските монети 1881–1990** идват от каталога на БНБ. `python3 tools/register/import.py каталог.txt` чете текста му, сверява българската и английската половина на всеки запис и пише `src/data/register.js` и `src/i18n/*/register.js`.
 - **Сцена:** възел в `src/data/chapters/index.js` и текст под същия ключ в `i18n/*/story.js`. Маркировка: `*курсив*`, `[[дума|термин]]`, `((текст|скрита бележка))`.
 - **Език:** нова папка в `src/i18n` със същите файлове и ред в `src/i18n/index.js`. `npm run test:content` показва какво липсва.
+
+- **Снимка на истинска монета:** `python3 tools/photos/search.py work` намира свободно лицензирани снимки в Wikimedia Commons, избираш в `work/index.html`, записваш избора в `work/picks.json`, а `python3 tools/photos/build.py work` изрязва фона и пише `src/data/photos.js` с автор и лиценз. Без снимка остава реконструкцията. Нужни са Pillow, numpy и scipy.
 
 ## Решения, които си струва да знаеш
 

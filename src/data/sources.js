@@ -26,6 +26,7 @@ export const SOURCES = {
   bundesbankDucat: { t: 'Deutsche Bundesbank — The ducat of Venice', u: 'https://www.bundesbank.de/en/bundesbank/numismatics/selected-objects/let-this-be-given-to-you-o-christ-616358' },
   berlinDucat: { t: 'Münzkabinett, Staatliche Museen zu Berlin — Giovanni Dandolo, ducat, 1284–1289', u: 'https://smb.museum-digital.de/object/149067' },
   btaKits: { t: 'BTA — Euro coin starter kits: what the Bulgarian coins show', u: 'https://www.bta.bg/en/news/1018766-sale-of-euro-coin-starter-kits-to-citizens-businesses-begins-across-bulgaria' },
+  bnbCat1: { t: 'Bulgarian National Bank — catalogue "Coins", part 1: 1881–1990 (2022, PDF)', u: 'https://www.bnb.bg/bnbweb/groups/public/documents/bnb_publication/pub_np_catalogues_coins_p1_en.pdf' },
   capitalLev: { t: '„Капитал“ — дебатът от 1880 г. за имената „лев“ и „стотинка“', u: 'https://www.capital.bg/4791176' },
   eidmarReturn: { t: 'CoinsWeekly (2023): EID MAR aureus returned to Greece', u: 'https://coinsweekly.com/breaking-news-eid-mar-aureus-returned-to-greece/' },
   smithsonian33: { t: 'Smithsonian Magazine (2021): The world’s most valuable coin sells for $18.9 million', u: 'https://www.smithsonianmag.com/smart-news/1933-double-eagle-sells-189-million-sets-world-record-most-valuable-coin-180977965/' },
