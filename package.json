@@ -1,0 +1,32 @@
+{
+  "name": "numismatic-quest",
+  "version": "1.0.0",
+  "description": "Интерактивна книга-игра и колекционерска платформа за нумизматика (BG/EN)",
+  "productName": "Изгубеното наследство",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "test:content": "node tools/check-content.mjs",
+    "postinstall": "quasar prepare --silent"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/forum": "^6.0.0",
+    "@fontsource/vollkorn": "^6.0.0",
+    "@quasar/extras": "^2.1.0",
+    "pinia": "^4.0.2",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.22",
+    "vue-i18n": "^11.3.0",
+    "vue-router": "^5.0.6"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^3.10.4",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "sass-embedded": "^1.80.0"
+  },
+  "engines": { "node": ">= 22.12" }
+}

@@ -1,0 +1,1 @@
+{ "name": "coin-forge", "private": true, "dependencies": { "@fontsource/amiri": "^6.0.0", "@fontsource/forum": "^6.0.0", "@fontsource/reem-kufi": "^6.0.0", "@iconify-json/game-icons": "^1.2.4" } }

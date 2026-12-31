@@ -1,0 +1,29 @@
+<script setup>
+import { reactive, ref, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useQuasar } from 'quasar'
+import CoinFace from '@/components/coins/CoinFace.vue'
+import EmptyState from '@/components/common/EmptyState.vue'
+import { useJournalStore } from '@/stores/journal'
+import { useCoinsStore } from '@/stores/coins'
+import { useBookStore } from '@/stores/book'
+import { useText } from '@/composables/useText'
+const j = useJournalStore(); const coins = useCoinsStore(); const book = useBookStore(); const route = useRoute(); const router = useRouter(); const $q = useQuasar(); const { t, tx, coin, date, tag } = useText()
+const blank = () => ({ id: null, title: '', text: '', coin: coins.byId(route.query.coin) && !coins.isLocked(route.query.coin) ? route.query.coin : null }); const f = reactive(blank()); const tried = ref(false); const q = ref('')
+const options = computed(() => coins.visible.map((c) => ({ value: c.id, label: coin(c.id).name })).sort((a, b) => a.label.localeCompare(b.label, tag.value)))
+const list = computed(() => { const s = (q.value || '').toLocaleLowerCase(tag.value); return j.sorted.filter((e) => !s || `${e.title} ${e.text}`.toLocaleLowerCase(tag.value).includes(s)) })
+const notes = computed(() => book.notes.map((k) => { const [c, n] = k.split('.'); const ch = tx(`story.${c}`); for (const s in ch) if (ch[s]?.n?.[n]) return { k, title: ch.title, t: ch[s].n[n] }; return null }).filter(Boolean))
+const reset = () => { Object.assign(f, { id: null, title: '', text: '', coin: null }); tried.value = false; if (route.query.coin) router.replace('/journal') }
+function save () { tried.value = true; if (!f.text.trim()) return; j.save({ id: f.id, title: f.title.trim(), text: f.text.trim(), coin: f.coin }); reset(); $q.notify({ message: t('toast.entry'), color: 'positive', timeout: 1800 }) }
+function edit (e) { Object.assign(f, { id: e.id, title: e.title, text: e.text, coin: e.coin }); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+function del (e) { $q.dialog({ title: t('jr.delQ'), message: t('jr.delT'), cancel: { label: t('common.cancel'), flat: true, color: 'primary' }, ok: { label: t('common.delete'), color: 'negative', unelevated: true } }).onOk(() => { j.remove(e.id); if (f.id === e.id) reset() }) }
+</script>
+<template>
+  <q-page class="shell section"><h1>{{ t('nav.journal') }}</h1><p class="lead">{{ t('jr.lead') }}</p><div class="g"><form class="pg" @submit.prevent="save"><h2>{{ t(f.id ? 'jr.edit' : 'jr.new') }}</h2><label for="jt">{{ t('jr.title') }}</label><input id="jt" v-model="f.title" maxlength="120"><label for="jx">{{ t('jr.text') }}</label><textarea id="jx" v-model="f.text" rows="9" maxlength="6000" :aria-invalid="tried && !f.text.trim()" /><p v-if="tried && !f.text.trim()" role="alert" class="er">{{ t('jr.required') }}</p><q-select v-model="f.coin" outlined dense clearable emit-value map-options :options="options" :label="t('jr.coin')" class="qs" /><div class="acts"><button class="btn">{{ t('common.save') }}</button><button v-if="f.id" type="button" class="btn ghost" @click="reset">{{ t('common.cancel') }}</button></div></form>
+    <section><q-input v-if="j.entries.length > 2" v-model="q" outlined dense clearable type="search" :label="t('jr.search')" class="se" /><EmptyState v-if="!j.entries.length" :title="t('jr.empty')" :text="t('jr.emptyT')" /><article v-for="e in list" :key="e.id"><router-link v-if="e.coin && !coins.isLocked(e.coin)" :to="`/catalogue/${e.coin}`" class="cn"><CoinFace :id="e.coin" /></router-link><div><h3>{{ e.title || date(e.at) }}</h3><small>{{ date(e.at, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) }}</small><p class="read">{{ e.text }}</p><p class="ac"><button type="button" class="link" @click="edit(e)">{{ t('common.edit') }}</button><button type="button" class="link" @click="del(e)">{{ t('common.delete') }}</button></p></div></article>
+      <template v-if="notes.length"><h2 class="mh">{{ t('jr.margins') }}</h2><blockquote v-for="n in notes" :key="n.k"><p class="read">{{ n.t }}</p><small>{{ n.title }}</small></blockquote></template></section></div></q-page>
+</template>
+<style scoped>
+.lead { margin: 14px 0 32px; } .g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 5vw, 70px); align-items: start; } .pg { background: var(--paper); color: var(--paper-ink); padding: 26px; box-shadow: var(--shadow); position: sticky; top: 92px; } .pg h2 { font-size: 27px; margin-bottom: 14px; } label { font-size: 16px; display: block; margin: 12px 0 4px; } input, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--paper-line); background: none; color: inherit; font: 400 19px/32px var(--read); padding: 2px 0; } textarea { resize: vertical; background-image: linear-gradient(transparent 31px, var(--paper-line) 31px); background-size: 100% 32px; background-attachment: local; border: 0; } .qs { margin-top: 16px; } .pg :deep(.q-field__native), .pg :deep(.q-field__label), .pg :deep(.q-field__marginal) { color: #3a3226 !important; } .er { color: #8f3325; font-size: 16px; } .acts { display: flex; gap: 10px; margin-top: 18px; } .pg .ghost { color: inherit; border-color: var(--paper-line); }
+article { display: flex; gap: 22px; padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line-soft); } .cn { width: 92px; flex: none; } small { color: var(--dim); font-size: 15px; } article .read { white-space: pre-line; margin-top: 8px; overflow-wrap: anywhere; } .ac { display: flex; gap: 18px; margin-top: 10px; font-size: 16px; } .se { margin-bottom: 24px; } .mh { margin: 20px 0 16px; } blockquote { border-left: 2px solid var(--gold-fill); padding: 2px 0 2px 18px; margin-bottom: 18px; } blockquote .read { font-style: italic; font-size: 17px; } @media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); } .pg { position: static; } }
+</style>
