@@ -44,6 +44,28 @@ img { max-width: 100%; display: block; }
 .nowrap { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+/* Scrollbars. One look for the page, menus, dialogs, tables and strips: a thin gold bar in the colours of the theme.
+   Firefox and touch screens take the standard properties; desktop Chrome, Edge and Safari take the finer ::-webkit- version. */
+html { --bar: rgba(125, 89, 22, .55); --bar-on: #7d5916; --groove: #e7dabd; color-scheme: light; background: #f0e6cf; }
+html:has(> .body--dark) { --bar: rgba(199, 156, 73, .5); --bar-on: #d3ab5b; --groove: #0b1220; color-scheme: dark; background: #0f1828; }
+.tray, .room { --bar: rgba(199, 156, 73, .5); --bar-on: #d3ab5b; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--bar-on) var(--groove); } * { scrollbar-width: thin; } body * { scrollbar-color: var(--bar) transparent; } }
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { width: 13px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: var(--groove); }
+  ::-webkit-scrollbar-thumb { background: var(--bar) padding-box; border: 3px solid transparent; border-radius: 99px; min-height: 44px; min-width: 44px; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--bar-on); border-width: 2px; }
+  ::-webkit-resizer { background: linear-gradient(135deg, transparent 50%, var(--bar) 50% 60%, transparent 60% 70%, var(--bar) 70% 80%, transparent 80%); }
+}
+/* Strips that scroll sideways: the edge fades on the side where there is more */
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes strip { 0% { --fade-l: 0px; --fade-r: 34px; } 12% { --fade-l: 34px; } 88% { --fade-r: 34px; } 100% { --fade-l: 34px; --fade-r: 0px; } }
+.strip { overflow-x: auto; overscroll-behavior-x: contain; }
+@supports (animation-timeline: scroll()) { .strip { mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); animation: strip linear both; animation-timeline: scroll(self inline); } }
+
 /* buttons: struck, not inflated */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 22px; font: 700 16px/1.2 var(--ui); border: 1px solid var(--gold-fill); background: var(--gold-fill); color: #16202f; cursor: pointer; border-radius: 2px; transition: background .2s, transform .15s, box-shadow .2s, color .2s; text-align: center; }
 .btn:hover { background: #ddb869; box-shadow: 0 6px 18px -8px rgba(199, 156, 73, .8); }

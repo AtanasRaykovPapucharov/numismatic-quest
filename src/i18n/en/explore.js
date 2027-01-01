@@ -9,7 +9,7 @@ export default {
     levLaw: 'The law on the right to mint coins is promulgated. The lev is born.', eagle21: 'The 1933 double eagle sells for $18,872,250.',
     denom: 'The lev is redenominated: 1,000 old leva become 1 new.', eagle02: 'The 1933 double eagle is sold legally for the first time, for $7.59 million.',
     nixon: 'The United States stops exchanging dollars for gold.', black: '“Black Wednesday”: the pound leaves the European Exchange Rate Mechanism.',
-    eidsale: 'A gold EID MAR sells in London for a record price for an ancient coin.', ducat: 'The Great Council of Venice resolves to strike a gold ducat.',
+    eidsale: 'A gold EID MAR sells in London for what was then a record price for an ancient coin.', ducat: 'The Great Council of Venice resolves to strike a gold ducat.',
     panagyurishte: 'Three brothers discover the Panagyurishte gold treasure.', lmu: 'The convention of the Latin Monetary Union is signed.',
     coronation: 'Charlemagne is crowned emperor in Rome.', lastlev: 'The last day on which the lev is Bulgaria’s only currency.', rates: 'The conversion rates of national currencies to the euro are irrevocably fixed.'
   },
@@ -36,7 +36,7 @@ export default {
     medieval: { n: 'Medieval Europe', span: '8th – 15th c.', t: 'Five centuries of almost nothing but pennies, and then the cities wanted more. Grosso, florin and ducat were children of trade, not of the crown.', u: ['Pound = 20 shillings', 'Shilling = 12 pence', 'Gros tournois = 12 deniers', 'Florin and ducat ≈ 3.5 g of gold'] },
     ottoman: { n: 'Ottoman Empire', span: '1326 – 1922', t: 'Instead of a face, a tughra and a blessing. The akçe measured everything from taxes to wages until debasement brought the kuruş to the fore.', u: ['Akçe: “little white one”', 'Para = 3 akçe', 'Kuruş = 40 para', 'Sultani ≈ ducat'] },
     revival: { n: 'Bulgarian National Revival', span: '18th c. – 1878', t: 'No state, but money from half the world: mecidiyes, roubles, francs, thalers. With it people built schools, churches and committees, while necklaces kept the savings of a family.', u: ['Mecidiye = 20 kuruş', 'Ottoman lira = 100 kuruş', 'Roubles, francs and thalers at market rates'] },
-    modernbg: { n: 'Modern Bulgaria', span: '1878 – today', t: 'The lev was born in 1880 to the measure of the Latin Monetary Union and departed on 1 January 2026. In between lie gold, wars, redenominations and one stubborn horseman.', u: ['Lev = 100 stotinki', '1,000 old = 1 new lev (1999)', '1 euro = 1.95583 leva (2026)'] },
+    modernbg: { n: 'Modern Bulgaria', span: '1878 – today', t: 'The lev was born in 1880 to the measure of the Latin Monetary Union and gave way to the euro on 1 January 2026. In between lie gold, wars, redenominations and one stubborn horseman.', u: ['Lev = 100 stotinki', '1,000 old = 1 new lev (1999)', '1 euro = 1.95583 leva (2026)'] },
     world: { n: 'The World', span: '7th c. – today', t: 'Holes for stringing in China, words instead of faces in the caliphate, Mexican silver all round the globe. One idea, countless solutions.', u: ['Dinar ≈ 4.25 g of gold', 'Liang = 10 qian', 'Eight reales = 1 peso (dollar)'] }
   }
 }

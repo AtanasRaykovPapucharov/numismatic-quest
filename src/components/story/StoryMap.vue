@@ -23,12 +23,12 @@ const path = ({ a, b }) => { const [m, n] = [net.value.pos[a], net.value.pos[b]]
 const nodes = computed(() => Object.keys(net.value.pos).map((k) => ({ k, ...net.value.pos[k], seen: seen(k), here: here(k), back: walked.value.includes(k), end: !!net.value.S[k].end, name: seen(k) ? tx(`story.${props.id}.${k}`).h : t('path.unseen') })))
 </script>
 <template>
-  <div class="mp"><div class="in" :style="{ width: `${net.w}px`, height: `${net.h}px` }">
+  <div class="mp strip"><div class="in" :style="{ width: `${net.w}px`, height: `${net.h}px` }">
     <svg :viewBox="`0 0 ${net.w} ${net.h}`" :width="net.w" :height="net.h" aria-hidden="true"><path v-for="(l, i) in net.links" :key="i" :d="path(l)" :class="{ hot: hot(l) }" /></svg>
     <component :is="n.back ? 'button' : 'span'" v-for="n in nodes" :key="n.k" :type="n.back ? 'button' : undefined" class="nd" :class="{ seen: n.seen, here: n.here, end: n.end, back: n.back }" :style="{ left: `${n.x}px`, top: `${n.y}px` }" :aria-current="n.here || undefined" @click="n.back && emit('open', n.k, n.name, n.here)"><i /><b>{{ n.name }}</b><small v-if="n.here">{{ t('path.here') }}</small></component>
   </div></div>
 </template>
 <style scoped>
-.mp { overflow-x: auto; padding-bottom: 8px; } .in { position: relative; margin-inline: auto; } svg { position: absolute; inset: 0; } path { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; } path.hot { stroke: var(--gold-fill); stroke-width: 2.5; stroke-dasharray: none; }
+.mp { padding-bottom: 8px; } .in { position: relative; margin-inline: auto; } svg { position: absolute; inset: 0; } path { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; } path.hot { stroke: var(--gold-fill); stroke-width: 2.5; stroke-dasharray: none; }
 .nd { position: absolute; transform: translate(-50%, -11px); width: 156px; display: grid; justify-items: center; gap: 5px; text-align: center; background: none; border: 0; color: var(--dim); font: 400 15px/1.2 var(--ui); padding: 0; } i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dim); background: var(--bg); } b { font-weight: 400; background: var(--bg); padding-inline: 4px; } .seen { color: var(--ink); } .seen i { border-color: var(--gold-fill); background: var(--gold-fill); } .end i { border-radius: 3px; rotate: 45deg; scale: .86; } .here i { outline: 2px solid var(--gold-fill); outline-offset: 4px; } small { color: var(--gold); font-size: 14.5px; } button.nd { cursor: pointer; } button.nd:hover b { color: var(--gold); }
 </style>

@@ -22,8 +22,8 @@ export default {
     facts: ['The word “money” comes from Juno Moneta, beside whose temple the mint of Rome stood.', 'Serdica, today’s Sofia, struck coins in the 2nd–3rd and early 4th centuries.'], people: [['Marcus Junius Brutus', 'Put his own portrait alongside the cap of liberty.'], ['Constantine I', 'Introduced the solidus that Byzantium inherited.']] },
   thracian: { title: 'Thracian Coins', lead: 'Tribes beside silver mines, kings with Greek letters and horsemen at a gallop.', body: [
     ['The heavy silver of the tribes', 'Between the Strymon and the Nestos, around 500 BC, the Derrones, Orrescii, Bisaltae and Edones struck large silver coins with centaurs, oxen and horses. Many reached Egypt and the Near East, probably as tribute to Persia.'],
-    ['The Odrysian kings', 'Teres, Seuthes, Cotys and their heirs struck mainly bronze and sometimes silver, with their names in Greek. Seuthes III made coins in his new capital, Seuthopolis.'],
-    ['Cities on the coast', 'Apollonia, Mesambria, Odessos and Istros exchanged metal and wine with the interior. Finds of their coins draw a map of the roads.'],
+    ['The Odrysian kings', 'Sparadokos, Seuthes, Cotys and their heirs struck mainly bronze and sometimes silver, with their names in Greek. Seuthes III made coins in his new capital, Seuthopolis.'],
+    ['Cities on the coast', 'Apollonia, Mesembria, Odessos and Istros exchanged metal and wine with the interior. Finds of their coins draw a map of the roads.'],
     ['Imitations', 'The late imitations of Thasian and Macedonian tetradrachms show that by then the image mattered more than a legible legend.']],
     facts: ['The Panagyurishte treasure, found on 8 December 1949, weighs over 6 kg of gold but contains no coins.', 'Coins of the Derrones outweigh any Athenian tetradrachm: about 40 g on average.'], people: [['Seuthes III', 'Odrysian ruler and founder of Seuthopolis.'], ['Yordanka Yurukova', 'Bulgarian numismatist, author of fundamental works on Thracian coinage.']] },
   byzantine: { title: 'Byzantine Coins', lead: 'The gold that held a world together for seven centuries.', body: [
@@ -86,7 +86,7 @@ export default {
     ['Direction', 'Left and right are described from the viewer’s side. “Head right” is a profile looking towards the right-hand rim.']],
     facts: ['Which side is the obverse is not always obvious: on ancient coins it is the side struck by the lower, fixed die.', 'IC XC abbreviates “Jesus Christ” in Greek.'], people: [['Philip Grierson', 'British historian whose introduction to numismatics remains among the clearest.']] },
   famous: { title: 'Famous Coins', lead: 'Not the dearest, but those with the best stories.', body: [
-    ['EID MAR', 'Two daggers and a date. The gold specimen sold in 2020 for a record price for an ancient coin was returned to Greece in 2023 because its provenance was forged.'],
+    ['EID MAR', 'Two daggers and a date. The gold specimen sold in 2020 for what was then a record price was returned to Greece in 2023 because its provenance was forged. Two months later a gold stater of Pantikapaion broke the record.'],
     ['Asen’s perpera', 'A single specimen in Sofia, the only gold of medieval Bulgaria.'],
     ['The 1933 double eagle', 'A coin that was never meant to exist outside the vault. Sold for 18.9 million dollars in 2021.'],
     ['The Athenian owl', 'Not rare but timeless: its image appears on the Greek one-euro coin.']],

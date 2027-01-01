@@ -4,7 +4,7 @@
 
 ## Стартиране
 
-Нужен е Node 22.12 или по-нов.
+Нужен е Node 22.22+ или 24.
 
 ```bash
 npm install
@@ -15,6 +15,8 @@ npm run test:math      # проверка на сметките в инстру�
 ```
 
 **Офлайн версия:** `npm --prefix src-pwa install`, после `npm run build:pwa` (dist/pwa). Инсталира се като приложение и работи без мрежа; кодът и малките изображения се пазят веднага, големите — след първото отваряне. Нужен е https или localhost.
+
+**Vercel:** `vercel.json` е готов: импортираш проекта и нищо друго не се настройва. Билдът пуска `npm run test:content` и `npm run build`, публикува `dist/spa` и слага кеширане и защитни заглавки. Ако добавиш външен адрес (шрифт, изображения, API), допиши го в `Content-Security-Policy`. За офлайн версията смени `buildCommand` с `npm --prefix src-pwa install && npm run build:pwa`, а `outputDirectory` с `dist/pwa`.
 
 `npm run build:single` събира целия код в един скрипт, ако хостингът ограничава броя файлове. Приложението е изцяло статично и работи от всяка папка.
 

@@ -8,14 +8,15 @@ const state = ref('idle'); const photos = ref([])
 const plain = (h) => { const d = new DOMParser().parseFromString(h || '', 'text/html'); return (d.body.textContent || '').trim().slice(0, 90) }
 const page = () => `https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=${encodeURIComponent(props.query)}`
 async function load () {
-  state.value = 'loading'
-  const p = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '8', gsrsearch: `${props.query} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '420' })
+  state.value = 'loading'; const asked = props.query
+  const p = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '8', gsrsearch: `${props.query} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '330' })
   try {
     const r = await fetch(`https://commons.wikimedia.org/w/api.php?${p}`); if (!r.ok) throw new Error(r.status)
-    const j = await r.json()
+    const j = await r.json(); if (props.query !== asked) return
+    if (j.error) throw new Error(j.error.code) // a busy search answers 200 with an error inside: not the same as "nothing found"
     photos.value = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => { const i = x.imageinfo?.[0]; const m = i?.extmetadata || {}; return { src: i?.thumburl, href: i?.descriptionurl, title: x.title.replace(/^File:|\.\w+$/g, ''), by: plain(m.Artist?.value), lic: m.LicenseShortName?.value } }).filter((x) => x.src?.startsWith('https://') && x.href?.startsWith('https://') && x.lic).slice(0, 6)
     state.value = photos.value.length ? 'done' : 'empty'
-  } catch { state.value = 'error' }
+  } catch { if (props.query === asked) state.value = 'error' }
 }
 watch(() => props.query, () => { state.value = 'idle'; photos.value = [] })
 </script>
