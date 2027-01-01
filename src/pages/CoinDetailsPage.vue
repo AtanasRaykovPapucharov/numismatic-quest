@@ -12,7 +12,6 @@ import EvidenceTag from '@/components/common/EvidenceTag.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import SectionHead from '@/components/common/SectionHead.vue'
 import CoinForm from '@/components/collection/CoinForm.vue'
-import { PHOTOS } from '@/data/photos'
 import { COIN_BY_ID, COINS } from '@/data/coins'
 import { ARTICLES } from '@/data/encyclopedia'
 import { useCoinsStore } from '@/stores/coins'
@@ -43,7 +42,7 @@ function save (item) { const id = col.save(item); adding.value = false; $q.notif
       <article class="edge"><h3>{{ t('coin.edge') }}</h3><CoinEdge :id="id" /></article>
       <article v-if="x.note" class="nt"><EvidenceTag :kind="x.note.k" /><p class="read">{{ x.note.t }}</p></article>
       <CommonsPhotos class="ph" :query="english" /></div>
-      <aside><dl><div v-for="[k, v] in rows" :key="k"><dt>{{ t(`field.${k}`) }}</dt><dd>{{ v }}</dd></div></dl><p class="art">{{ t(PHOTOS[id] ? 'art.photo' : c.art === 'scheme' ? 'art.scheme' : 'art.recon') }}</p><template v-if="arts.length"><h3>{{ t('coin.articles') }}</h3><ul class="ar"><li v-for="a in arts" :key="a.id"><router-link class="link" :to="`/encyclopedia/${a.id}`">{{ tx(`articles.${a.id}.title`) }}</router-link></li></ul></template><p v-if="c.reg" class="ar"><router-link class="link" :to="{ path: '/register', query: { id: c.reg } }">{{ t('reg.open') }}</router-link></p><SourceList :refs="c.refs" /></aside></section>
+      <aside><dl><div v-for="[k, v] in rows" :key="k"><dt>{{ t(`field.${k}`) }}</dt><dd>{{ v }}</dd></div></dl><p class="art">{{ t(c.art === 'scheme' ? 'art.scheme' : 'art.recon') }}</p><template v-if="arts.length"><h3>{{ t('coin.articles') }}</h3><ul class="ar"><li v-for="a in arts" :key="a.id"><router-link class="link" :to="`/encyclopedia/${a.id}`">{{ tx(`articles.${a.id}.title`) }}</router-link></li></ul></template><p v-if="c.reg" class="ar"><router-link class="link" :to="{ path: '/register', query: { id: c.reg } }">{{ t('reg.open') }}</router-link></p><SourceList :refs="c.refs" /></aside></section>
     <section v-if="near.length" class="shell"><SectionHead :title="t('coin.near')" :to="{ path: '/catalogue', query: { civ: c.civ } }" :more="t('coin.allCiv')" /><div class="rec"><CoinPlateItem v-for="k in near" :id="k.id" :key="k.id" /></div></section>
     <nav class="shell pn"><router-link class="link" :to="step(-1)">{{ t('common.prev') }}</router-link><router-link class="link" :to="step(1)">{{ t('common.next') }}</router-link></nav>
     <q-dialog v-model="adding" :maximized="$q.screen.lt.sm" persistent><CoinForm :item="draft" @save="save" @close="adding = false" /></q-dialog>

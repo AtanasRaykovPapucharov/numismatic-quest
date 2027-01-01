@@ -26,7 +26,7 @@ def get(url, tries=8):
             if e.code not in (429, 503) or n == tries - 1: raise
             after = e.headers.get('Retry-After', ''); wait = max((int(after) if after.isdigit() else 0) + 2, min(60, 5 * 2 ** n)); print(f'  {e.code}, waiting {wait} s', flush=True); time.sleep(wait)
 def thumb(info, width):
-    """A picture no wider than the standard Commons step (330, 960, 1280, 1920). Originals are not for scripts: the server refuses them in bulk."""
+    """A picture no wider than the standard Commons step (330, 500, 960, 1280, 1920). Originals are not for scripts: the server refuses them in bulk."""
     if info['width'] <= width: return info['url'].split('?')[0]
     head, name = info['url'].split('?')[0].split('/commons/', 1)[0], info['url'].split('?')[0].split('/commons/', 1)[1]; file = name.rsplit('/', 1)[1]
     return f'{head}/commons/thumb/{name}/{width}px-{file}' + ('.jpg' if file.lower().endswith(('.tif', '.tiff')) else '')
@@ -66,10 +66,11 @@ def main():
     else:
         short = json.loads(pathlib.Path(__file__).with_name('shortlist.json').read_text()); short = {c: v for c, v in short.items() if not args[1:] or c in args[1:]}
         if any([x['title'] for x in out.get(c, [])] != v for c, v in short.items()): out.update(listed(short)); save()
-    jobs = [c for v in out.values() for c in v if FREE.match(c['lic']) and min(c['width'], c['height']) >= 240]; jobs.sort(key=lambda c: c['width'] <= 960)  # originals last: they are limited harder
+    jobs = [c for v in out.values() for c in v if FREE.match(c['lic']) and min(c['width'], c['height']) >= 240]; jobs.sort(key=lambda c: c['width'] <= 500)  # originals last: they are limited harder
     for c in jobs:
-        step = 1280 if c['width'] > 1280 else 960; name = re.sub(r'\W+', '_', c['title'][5:])[:90]; f = work / 'thumbs' / (name + '.img'); c['local'] = f'thumbs/{f.name}'
+        step = next((s for s in (1280, 960, 500) if c['width'] > s), 500); name = re.sub(r'\W+', '_', c['title'][5:])[:90]; f = work / 'thumbs' / (name + '.img'); c['local'] = f'thumbs/{f.name}'
         if f.exists(): continue
+        save()
         try: f.write_bytes(get(thumb(c, step)))
         except urllib.error.HTTPError as e: save(); raise SystemExit(f'{e.code} {e.reason}\nStopped at {c["title"]}. Everything so far is kept: run the same command later. Wikimedia asks scripts for a contact, set NQ_CONTACT.')
         print('ok', c['title'], flush=True); time.sleep(4)

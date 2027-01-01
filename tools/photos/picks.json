@@ -67,5 +67,481 @@
     0.235
    ]
   }
+ },
+ "caesar-comet": {
+  "obv": {
+   "title": "File:Augustus - Münzkabinett, Berlin - 5489307.jpg",
+   "part": "left"
+  },
+  "rev": {
+   "title": "File:Augustus - Münzkabinett, Berlin - 5489307.jpg",
+   "part": "right"
+  }
+ },
+ "apollonia-anchor": {
+  "obv": {
+   "title": "File:Drachme d'Apollonia Pontica représentant la Méduse.jpg",
+   "part": "right"
+  },
+  "rev": {
+   "title": "File:Drachme d'Apollonia Pontica représentant la Méduse.jpg",
+   "part": "left"
+  }
+ },
+ "anastasius-follis": {
+  "obv": {
+   "title": "File:Follis of Anastasius.jpg",
+   "part": "left",
+   "split": 0.4995
+  },
+  "rev": {
+   "title": "File:Follis of Anastasius.jpg",
+   "part": "right",
+   "split": 0.4995
+  }
+ },
+ "charlemagne-denier": {
+  "obv": {
+   "title": "File:Denier sous Charles Ier dit Charlemagne.jpg",
+   "part": "left"
+  },
+  "rev": {
+   "title": "File:Denier sous Charles Ier dit Charlemagne.jpg",
+   "part": "right"
+  }
+ },
+ "venice-grosso": {
+  "obv": {
+   "title": "File:Grosso di Enrico Dandolo 1192-1205.jpg",
+   "part": "left",
+   "split": 0.499
+  },
+  "rev": {
+   "title": "File:Grosso di Enrico Dandolo 1192-1205.jpg",
+   "part": "right",
+   "split": 0.499
+  }
+ },
+ "gros-tournois": {
+  "obv": {
+   "title": "File:Gros tournois sous Louis IX dit Saint Louis.jpg",
+   "part": "left",
+   "split": 0.498
+  },
+  "rev": {
+   "title": "File:Gros tournois sous Louis IX dit Saint Louis.jpg",
+   "part": "right",
+   "split": 0.498
+  }
+ },
+ "florence-florin": {
+  "obv": {
+   "title": "File:Fiorino d'oro.jpg",
+   "part": "left",
+   "split": 0.508
+  },
+  "rev": {
+   "title": "File:Fiorino d'oro.jpg",
+   "part": "right",
+   "split": 0.508
+  }
+ },
+ "pillar-dollar": {
+  "obv": {
+   "title": "File:8 Reales - Felipe V 1740.jpg",
+   "part": "left",
+   "split": 0.5
+  },
+  "rev": {
+   "title": "File:8 Reales - Felipe V 1740.jpg",
+   "part": "right",
+   "split": 0.5
+  }
+ },
+ "constantine-vota": {
+  "obv": {
+   "title": "File:Roman, copper alloy, nummus, constantine I, 321-4, minted in siscia, wreath around VOT-XX (FindID 431417).jpg",
+   "ellipse": [
+    0.314,
+    0.303,
+    0.225,
+    0.225
+   ]
+  },
+  "rev": {
+   "title": "File:Roman, copper alloy, nummus, constantine I, 321-4, minted in siscia, wreath around VOT-XX (FindID 431417).jpg",
+   "ellipse": [
+    0.772,
+    0.28,
+    0.222,
+    0.222
+   ]
+  }
+ },
+ "derrones-oxcart": {
+  "obv": {
+   "title": "File:Derrones - 480 BC - silver dodekadrachm - ox-cart - head of Athena - Berlin MK AM.jpg",
+   "ellipse": [
+    0.505,
+    0.507,
+    0.43,
+    0.375
+   ]
+  }
+ },
+ "alexios-hyperpyron": {
+  "rev": {
+   "title": "File:Monete bizantine, alessio I comneno, hyperpyron, in lega d'oro, con imperatore stante con indosso i regalia, 1081-1118.jpg",
+   "ellipse": [
+    0.501,
+    0.466,
+    0.49,
+    0.46
+   ]
+  },
+  "obv": {
+   "title": "File:Hyperpyron of Alexius I, ca. 1092 or 1093-1118 AD.jpg",
+   "ellipse": [
+    0.2475,
+    0.2385,
+    0.247,
+    0.238
+   ],
+   "core": 0.9,
+   "by": "Classical Numismatic Group"
+  }
+ },
+ "alexander-grosh": {
+  "obv": {
+   "title": "File:Monete medievali, bulgaria, ivan alexander e michele (IV Asen), denier in argento, 1340-55 ca.jpg",
+   "ellipse": [
+    0.5,
+    0.464,
+    0.475,
+    0.445
+   ]
+  },
+  "rev": {
+   "title": "File:Coin Ivan Alexander with Michael Asen IV.jpg",
+   "part": "left",
+   "split": 0.5
+  }
+ },
+ "venice-ducat": {
+  "obv": {
+   "title": "File:Venezia, giovanni dandolo, ducato d'oro, 1280-1289 (prato, coll. bernocchi) 01.jpg",
+   "ellipse": [
+    0.505,
+    0.5,
+    0.46,
+    0.465
+   ]
+  },
+  "rev": {
+   "title": "File:Venezia, giovanni dandolo, ducato d'oro, 1280-1289 (prato, coll. bernocchi) 02.jpg",
+   "ellipse": [
+    0.503,
+    0.482,
+    0.465,
+    0.46
+   ]
+  }
+ },
+ "mecidiye-kurus": {
+  "obv": {
+   "title": "File:20 Piastres 1270 Abdülmecid I (obv)-8467.jpg",
+   "ellipse": [
+    0.502,
+    0.5,
+    0.475,
+    0.475
+   ]
+  },
+  "rev": {
+   "title": "File:20 Piastres 1270 Abdülmecid I (rev)-8468.jpg",
+   "ellipse": [
+    0.495,
+    0.498,
+    0.475,
+    0.475
+   ]
+  }
+ },
+ "bg-5-leva-1885": {
+  "obv": {
+   "title": "File:BULGARIA -5 LEVA 1884 b - Flickr - woody1778a.jpg",
+   "ellipse": [
+    0.505,
+    0.498,
+    0.475,
+    0.475
+   ]
+  },
+  "rev": {
+   "title": "File:BULGARIA -5 LEVA 1884 a - Flickr - woody1778a.jpg",
+   "ellipse": [
+    0.487,
+    0.489,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "umayyad-dinar": {
+  "obv": {
+   "title": "File:Khalili Collection Islamic Art av-1071.jpg",
+   "ellipse": [
+    0.756,
+    0.245,
+    0.232,
+    0.232
+   ]
+  },
+  "rev": {
+   "title": "File:Khalili Collection Islamic Art av-1071.jpg",
+   "ellipse": [
+    0.245,
+    0.245,
+    0.232,
+    0.232
+   ]
+  }
+ },
+ "anonymous-follis": {
+  "obv": {
+   "title": "File:Copper-alloy Pierced Coin Possible Follis (FindID 495594).jpg",
+   "ellipse": [
+    0.339,
+    0.234,
+    0.19,
+    0.185
+   ],
+   "hole": "light"
+  },
+  "rev": {
+   "title": "File:Copper-alloy Pierced Coin Possible Follis (FindID 495594).jpg",
+   "ellipse": [
+    0.745,
+    0.234,
+    0.195,
+    0.2
+   ],
+   "hole": "light"
+  }
+ },
+ "kaiyuan-tongbao": {
+  "obv": {
+   "title": "File:103 S-312 Tang Kaiyuan, Gaozu, 618-626 ff, 24.5mm.jpg",
+   "ellipse": [
+    0.24,
+    0.266,
+    0.23,
+    0.23
+   ],
+   "hole": [
+    [
+     0.1992,
+     0.2044
+    ],
+    [
+     0.2708,
+     0.2057
+    ],
+    [
+     0.2943,
+     0.2096
+    ],
+    [
+     0.3099,
+     0.2253
+    ],
+    [
+     0.3146,
+     0.25
+    ],
+    [
+     0.3138,
+     0.3073
+    ],
+    [
+     0.3021,
+     0.3203
+    ],
+    [
+     0.2604,
+     0.325
+    ],
+    [
+     0.2057,
+     0.3198
+    ],
+    [
+     0.1896,
+     0.3047
+    ],
+    [
+     0.1914,
+     0.237
+    ]
+   ]
+  },
+  "rev": {
+   "title": "File:103 S-312 Tang Kaiyuan, Gaozu, 618-626 ff, 24.5mm.jpg",
+   "ellipse": [
+    0.753,
+    0.272,
+    0.235,
+    0.235
+   ],
+   "hole": [
+    [
+     0.7122,
+     0.2044
+    ],
+    [
+     0.8047,
+     0.2135
+    ],
+    [
+     0.8099,
+     0.2318
+    ],
+    [
+     0.8094,
+     0.3021
+    ],
+    [
+     0.7943,
+     0.3229
+    ],
+    [
+     0.7526,
+     0.325
+    ],
+    [
+     0.7083,
+     0.3229
+    ],
+    [
+     0.6836,
+     0.3047
+    ],
+    [
+     0.6849,
+     0.2552
+    ],
+    [
+     0.6901,
+     0.224
+    ]
+   ]
+  }
+ },
+ "double-eagle-1933": {
+  "obv": {
+   "title": "File:Specimen1Obv.jpg",
+   "part": "whole"
+  },
+  "rev": {
+   "title": "File:Specimen1Rev.jpg",
+   "part": "whole"
+  }
+ },
+ "ides-of-march": {
+  "obv": {
+   "title": "File:M. Iunius Brutus and L. Plaetorius Cestianus DE-MUS-814819-18204986-av.jpg",
+   "part": "whole",
+   "cc": "Münzkabinett Berlin"
+  },
+  "rev": {
+   "title": "File:DE-MUS-814819-18204986-rv.jpg",
+   "part": "whole",
+   "cc": "Münzkabinett Berlin"
+  }
+ },
+ "lydia-lion": {
+  "obv": {
+   "title": "File:Electrum trite, Alyattes, Lydia, 620-563 BC.jpg",
+   "part": "left",
+   "split": 0.502,
+   "by": "Classical Numismatic Group"
+  },
+  "rev": {
+   "title": "File:Electrum trite, Alyattes, Lydia, 620-563 BC.jpg",
+   "ellipse": [
+    0.7565,
+    0.213,
+    0.25,
+    0.22
+   ],
+   "core": 0.85,
+   "by": "Classical Numismatic Group"
+  }
+ },
+ "justinian-christ": {
+  "obv": {
+   "title": "File:Gold solidus, Byzantine, Justinian II, 692-695.jpg",
+   "part": "left",
+   "split": 0.5,
+   "by": "Classical Numismatic Group"
+  },
+  "rev": {
+   "title": "File:Gold solidus, Byzantine, Justinian II, 692-695.jpg",
+   "part": "right",
+   "split": 0.5,
+   "by": "Classical Numismatic Group"
+  }
+ },
+ "mesembria-helmet": {
+  "obv": {
+   "title": "File:Mesembria Diobol Av.JPG",
+   "ellipse": [
+    0.488,
+    0.374,
+    0.385,
+    0.36
+   ]
+  },
+  "rev": {
+   "title": "File:Mesembria Rv.JPG",
+   "ellipse": [
+    0.471,
+    0.369,
+    0.335,
+    0.35
+   ],
+   "core": 0.94
+  }
+ },
+ "corinth-pegasus": {
+  "obv": {
+   "title": "File:Corinto, statere, 345-307 ac ca., pegaso.JPG",
+   "ellipse": [
+    0.507,
+    0.49,
+    0.45,
+    0.435
+   ]
+  }
+ },
+ "aegina-tortoise": {
+  "obv": {
+   "title": "File:ISLANDS off ATTICA. Aegina. Circa 456-45-431 BC.jpg",
+   "part": "left",
+   "split": 0.491,
+   "by": "Classical Numismatic Group"
+  },
+  "rev": {
+   "title": "File:ISLANDS off ATTICA. Aegina. Circa 456-45-431 BC.jpg",
+   "part": "right",
+   "split": 0.491,
+   "by": "Classical Numismatic Group"
+  }
+ },
+ "bg-10-stotinki-1881": {
+  "rev": {
+   "title": "File:Gologan 10st 1881.jpg",
+   "part": "whole"
+  }
  }
 }
