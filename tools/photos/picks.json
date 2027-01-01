@@ -1,0 +1,71 @@
+{
+ "athens-owl": {
+  "obv": {
+   "title": "File:Tetradrachm, Athens. Classical type, c. 454–404 BC.jpg",
+   "ellipse": [
+    0.757,
+    0.243,
+    0.188,
+    0.215
+   ]
+  },
+  "rev": {
+   "title": "File:Tetradrachm, Athens. Classical type, c. 454–404 BC.jpg",
+   "ellipse": [
+    0.254,
+    0.232,
+    0.208,
+    0.215
+   ]
+  }
+ },
+ "ephesus-bee": {
+  "obv": {
+   "title": "File:Tétradrachme en argent représentant une abeille et un cerf.jpg",
+   "part": "left",
+   "split": 0.5085
+  },
+  "rev": {
+   "title": "File:Tétradrachme en argent représentant une abeille et un cerf.jpg",
+   "part": "right",
+   "split": 0.5085
+  }
+ },
+ "alexander-herakles": {
+  "obv": {
+   "title": "File:Macedonia - king Alexandros III - 336-323 BC - silver tetradrachm - head of Herakles wearing lion scalp - Zeus on throne - München SMS.jpg",
+   "ellipse": [
+    0.489,
+    0.448,
+    0.43,
+    0.42
+   ]
+  }
+ },
+ "olbia-dolphin": {
+  "obv": {
+   "title": "File:Olbia dolphin coin.png",
+   "part": "whole"
+  }
+ },
+ "aes-grave-janus": {
+  "obv": {
+   "title": "File:Roma, aes grave, asse, 225-217 ac ca.JPG",
+   "ellipse": [
+    0.26,
+    0.275,
+    0.245,
+    0.255
+   ]
+  },
+  "rev": {
+   "title": "File:Roma, aes grave, asse, 225-217 ac ca.JPG",
+   "ellipse": [
+    0.742,
+    0.28,
+    0.24,
+    0.235
+   ]
+  }
+ }
+}

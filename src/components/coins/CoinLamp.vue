@@ -13,7 +13,7 @@ const props = defineProps({ id: { type: String, required: true }, startSide: { t
 const { t, coin } = useText(); const app = useAppStore(); const { ring } = useSound()
 const side = ref(props.startSide); const canvas = ref(null); const ready = ref(false); const turning = ref(false); const broken = ref(false)
 const BI = { 'bg-1-lev-2002': [0.33, -1], 'bg-euro-2026': [0.34, -1] } // radius of the core, −1 = yellow ring
-const photo = computed(() => PHOTOS[props.id]?.[side.value]); const lampOn = ref(false); const real = computed(() => !!photo.value && !lampOn.value) // photograph first, the lamp needs the reconstruction
+const photo = computed(() => PHOTOS[props.id]?.[side.value]); const lampOn = ref(false); const real = computed(() => !!photo.value && !lampOn.value); const half = computed(() => !photo.value && !!PHOTOS[props.id]) // photograph first, the lamp needs the reconstruction
 let relief; let token = 0; let dead = false; const cache = new Map()
 const label = computed(() => `${coin(props.id).name}. ${t(`coin.${side.value}`)}. ${t('coin.lampHint')}`)
 const maps = (id, s) => { const k = `${id}-${s}`; if (!cache.has(k)) cache.set(k, Promise.all([loadImage(asset(`coins/${k}-n.jpg`)), loadImage(asset(`coins/${k}.webp`))])); return cache.get(k) }
@@ -40,6 +40,7 @@ onBeforeUnmount(() => { dead = true; relief?.destroy() })
       <canvas v-show="ready && !broken && !real" ref="canvas" width="840" height="840" tabindex="0" role="img" :aria-label="label" @pointermove="relief.pointer" @pointerdown="relief.pointer" @keydown="key" />
     </div>
     <p v-if="photo && real" class="by">{{ t('photos.credit') }}: <a :href="photo.src" target="_blank" rel="noopener">{{ photo.holder ? `${photo.holder}, ` : '' }}{{ photo.by }}</a>, <a v-if="photo.licUrl" :href="photo.licUrl" target="_blank" rel="noopener">{{ photo.lic }}</a><template v-else>{{ photo.lic }}</template>. {{ t('photos.cut') }}</p>
+    <p v-if="half" class="by">{{ t('photos.side') }}</p>
     <div v-if="photo && !broken" class="segs vw"><button v-for="v in [false, true]" :key="v" type="button" class="seg" :class="{ on: lampOn === v }" :aria-pressed="lampOn === v" @click="lampOn = v">{{ t(v ? 'photos.lamp' : 'photos.real') }}</button></div>
     <div v-if="controls" class="bar">
       <button type="button" class="btn ghost small" @click="flip"><q-icon :name="symOutlinedFlip" size="20px" />{{ t(side === 'obv' ? 'coin.showRev' : 'coin.showObv') }}</button>

@@ -38,7 +38,7 @@ npm run test:math      # проверка на сметките в инстру�
 - **Сцена:** възел в `src/data/chapters/index.js` и текст под същия ключ в `i18n/*/story.js`. Маркировка: `*курсив*`, `[[дума|термин]]`, `((текст|скрита бележка))`.
 - **Език:** нова папка в `src/i18n` със същите файлове и ред в `src/i18n/index.js`. `npm run test:content` показва какво липсва.
 
-- **Снимка на истинска монета:** `python3 tools/photos/search.py work` намира свободно лицензирани снимки в Wikimedia Commons, избираш в `work/index.html`, записваш избора в `work/picks.json`, а `python3 tools/photos/build.py work` изрязва фона и пише `src/data/photos.js` с автор и лиценз. Без снимка остава реконструкцията. Нужни са Pillow, numpy и scipy.
+- **Снимка на истинска монета:** `NQ_CONTACT=имейл python3 tools/photos/search.py work` сваля кандидатите от `tools/photos/shortlist.json` (с `--search` търси нови), преглеждаш ги в `work/index.html`, записваш избора в `work/picks.json`, а `python3 tools/photos/build.py work` изрязва фона и добавя в `src/data/photos.js` автора и лиценза. Без снимка остава реконструкцията. Нужни са Pillow, numpy, scipy и opencv-python-headless.
 
 ## Решения, които си струва да знаеш
 
@@ -53,4 +53,4 @@ npm run test:math      # проверка на сметките в инстру�
 
 ## Права
 
-Монетните изображения са художествени реконструкции, не снимки. Част от мотивите използват икони от [game-icons.net](https://game-icons.net) (CC BY 3.0). Картата е по Natural Earth (public domain). Шрифтове: Forum, Vollkorn, Alegreya Sans (OFL). Съвременните монети са показани схематично и не възпроизвеждат официалния дизайн.
+Монетните изображения са художествени реконструкции, освен снимките в `public/photos`: те са от Wikimedia Commons, а авторът, лицензът и източникът на всяка са в `src/data/photos.js` и на страницата на монетата. Част от мотивите използват икони от [game-icons.net](https://game-icons.net) (CC BY 3.0). Картата е по Natural Earth (public domain). Шрифтове: Forum, Vollkorn, Alegreya Sans (OFL). Съвременните монети са показани схематично и не възпроизвеждат официалния дизайн.
